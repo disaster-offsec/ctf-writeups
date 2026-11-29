@@ -18,6 +18,10 @@ TanStack Start приложение уязвимо к **CVE‑2026‑102989** (s
 из `GET /operator/export`, которому достаточно **любого** `?session=<id>` (роль не
 проверяется), а валидный id бесплатно отдаёт сам WebSocket `vault:4000/feed`.
 
+## Recon
+
+Снаружи — TanStack Start приложение `https://check-and-mate.solarctf.ru` с эндпоинтом `POST /api/report`, который отправляет headless-бота на указанный путь внутреннего origin `http://localhost:3000`; CSP бота разрешает `connect-src` только внутренние хосты. Во внутренней сети доступен `vault:4000` — `GET /operator/export` и WebSocket `ws://vault:4000/feed`.
+
 ## Solution
 
 ### Step 1: XSS в бота через seroval‑CVE, эксфильтрация только навигацией
@@ -108,3 +112,25 @@ WS‑сообщению `ws://vault:4000/feed` возвращает
 ```text
 SOLARCTF{v4ult_0f_th3_b0ard}
 ```
+
+## Artifacts
+
+—
+
+
+## Why it works
+
+Класс — XSS через подделку десериализованного RPC-ответа (CVE-2026-102989, seroval cross-JSON): crafted seroval-дерево с `result.response` типа `text/html` заставляет клиент отрендерить атакующий `<script>` — доверие к формату результата server function превращается в исполнение кода у бота. Дальше — SSRF через доверенного агента: бот легитимно сидит во внутренней сети, поэтому его `fetch('http://vault:4000/…')` работает, а авторизация `/operator/export` проверяет лишь наличие `?session=`, но не роль; валидную reader-сессию бесплатно выдаёт сам WS `/feed`. CSP не спасает: `connect-src` не регулирует top-level навигацию, через которую выносится ответ.
+
+
+## Defense
+
+- Обновить seroval/TanStack Start до версии с исправлением CVE-2026-102989 и не рендерить результат server function как HTML без валидации.
+- Авторизовать `/operator/export` по роли и правам, а не по факту наличия `?session=`; не раздавать рабочие сессии в публичном WS-канале `/feed`.
+- Изолировать headless-бота: сетевой egress-контроль и ограничение доступа к внутренним хостам; учитывать, что CSP `connect-src` не блокирует навигацию.
+
+
+## References
+
+- [MDN: Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy)
+- [MDN: WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)

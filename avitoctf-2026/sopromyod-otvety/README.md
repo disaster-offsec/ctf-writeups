@@ -15,6 +15,10 @@
 
 **Флаг:** `avito{0Tp_ch3ck3D_b3FORe_cAptcha_0oPS}`
 
+## Recon
+
+Сервис `https://sopromed-031nc82j.avitoctf.ru/`: под сессией профессора открывается страница `/teacher/tests/1/answers` с формой из двух полей — 3-значный код 2FA и reCAPTCHA от Google; форма отправляет POST на `/api/teacher/tests/1/answers`.
+
 ## Steps
 
 1. **Сессия профессора.** Работаем под аккаунтом `prof_barsukov` из таски «метро», куки `sopromed.sid` — из браузера. Целевая страница: `/teacher/tests/1/answers`, форма шлёт POST на `/api/teacher/tests/1/answers` с полями `token` (код) и `captcha`.
@@ -47,6 +51,10 @@
 
 5. **Забрать флаг.** Правильный код — `349`; в ответе лежат эталонные ответы и поле `test.secret` с флагом.
 
+## Artifacts
+
+- `solution.py` — полный скрипт перебора кода 2FA с токеном reCAPTCHA
+
 ## Why it works
 
 - **Пространство кода крошечное.** 3 цифры = 1000 вариантов — перебор за минуты.
@@ -60,3 +68,8 @@
 - Rate limit на эндпоинт проверки 2FA: например, 5 попыток на аккаунт, дальше — пауза или блокировка с уведомлением.
 - Делать код достаточной длины и энтропии (6+ цифр или TOTP) — 3 цифры перебираются тривиально.
 - Не выдавать чувствительные данные (эталонные ответы) в ответе, который защищён только перебираемым кодом.
+
+## References
+
+- [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+- [Google reCAPTCHA: verifying the user's response](https://developers.google.com/recaptcha/docs/verify)
