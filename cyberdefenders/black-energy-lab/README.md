@@ -1,7 +1,5 @@
 # BlackEnergy Lab
 
-<!-- stub: черновик-заглушка. Заполни руками или перегони из .typ: python3 tools/typ2readme.py -->
-
 | | |
 |---|---|
 | **Платформа / Событие** | cyberdefenders |
