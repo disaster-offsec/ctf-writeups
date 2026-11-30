@@ -18,6 +18,7 @@ ctf-writeups/
 ├── hackthebox/           # HTB — по машинам
 ├── picoctf-trainings/    # picoCTF Trainings — по категориям
 ├── standoff-bootcamp-7/  # Standoff Bootcamp, сезон 7 — по трекам
+├── cyberdefenders/       # CyberDefenders Blue Team Labs — DFIR (дампы, диски, pcap)
 ├── <event>-<year>/       # CTF-события: flare-on-2014, solarctf-2026, kubok-ctf-2026...
 └── templates/ + tools/   # шаблоны и скрипты (индекс, проверки)
 ```
@@ -66,19 +67,20 @@ Solved: 29/51 · drafts: 16 · no writeup: 6
 
 | Folder                                | Done  | Draft | Last commit |
 |---------------------------------------|-------|-------|-------------|
-| [avitoctf-2026](avitoctf-2026/)       | 2/2   | —     | 2026-11-22  |
-| [flare-on-2014](flare-on-2014/)       | 1/7   | —     | 2026-11-22  |
-| [kubok-ctf-2026](kubok-ctf-2026/)     | 5/9   | 4     | 2026-11-22  |
+| [avitoctf-2026](avitoctf-2026/)       | 2/2   | —     | 2026-11-29  |
+| [flare-on-2014](flare-on-2014/)       | 1/7   | —     | 2026-11-29  |
+| [kubok-ctf-2026](kubok-ctf-2026/)     | 5/9   | 4     | 2026-11-29  |
 | [liga-ctf-r1-2026](liga-ctf-r1-2026/) | 5/17  | 12    | 2026-11-22  |
-| [solarctf-2026](solarctf-2026/)       | 16/16 | —     | 2026-11-22  |
+| [solarctf-2026](solarctf-2026/)       | 16/16 | —     | 2026-11-29  |
 
 ## Platforms & trainings
 
-Solved: 38/38
+Solved: 40/40
 
 | Folder                                      | Done  | Draft | Last commit |
 |---------------------------------------------|-------|-------|-------------|
-| [hackthebox](hackthebox/)                   | 6/6   | —     | 2026-11-22  |
+| [cyberdefenders](cyberdefenders/)           | 2/2   | —     | 2026-11-30  |
+| [hackthebox](hackthebox/)                   | 6/6   | —     | 2026-11-23  |
 | [picoctf-trainings](picoctf-trainings/)     | 22/22 | —     | 2026-11-22  |
-| [standoff-bootcamp-7](standoff-bootcamp-7/) | 10/10 | —     | 2026-11-22  |
+| [standoff-bootcamp-7](standoff-bootcamp-7/) | 10/10 | —     | 2026-11-29  |
 <!-- INDEX:END -->

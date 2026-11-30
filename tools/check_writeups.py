@@ -52,7 +52,7 @@ TEMPLATE = ROOT / "templates" / "writeup-README.md"
 # Платформы-тренажёры и свалка чужих райтапов: ответы можно не маскировать,
 # секции чужих текстов не нормируем (только шапка/пустоты/ссылки).
 LENIENT_ROOTS = {"portswigger", "hackthebox", "picoctf", "picoctf-trainings",
-                 "others", "tryhackme", "vulnlab"}
+                 "cyberdefenders", "others", "tryhackme", "vulnlab"}
 
 REQUIRED_SECTIONS = ["TL;DR", "Steps", "Why it works", "Defense"]
 RECOMMENDED_SECTIONS = ["Recon", "Artifacts", "References"]
