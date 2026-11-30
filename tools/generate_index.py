@@ -47,6 +47,7 @@ PORTSWIGGER = "portswigger"
 PLATFORM_DIRS = {
     PORTSWIGGER, "hackthebox", "picoctf", "picoctf-trainings",
     "bootcamp", "standoff-bootcamp", "tryhackme", "vulnlab", "others",
+    "cyberdefenders",
 }
 
 # Названия для заголовков README (ключ — имя папки без года). Если папка
@@ -66,6 +67,7 @@ EVENT_TITLES = {
     "bootcamp": "Standoff Bootcamp",
     "flare-on": "Flare-On",
     "hackthebox": "Hack The Box",
+    "cyberdefenders": "CyberDefenders",
     "others": "Разные задачи",
 }
 
