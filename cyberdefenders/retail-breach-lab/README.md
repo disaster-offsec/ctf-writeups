@@ -164,7 +164,6 @@ gobuster брутфорсит директории
 
 ## Artifacts
 
-- `psexec-hunt.pcapng` — сетевой дамп (HTTP-трафик атаки)
 - `q1.png` — Statistics -> Conversations -> IPv4 (всплеск на `111.224.180.128`)
 - `q2.png` — Follow HTTP -> User-Agent: `gobuster`
 - `q3.png` — POST в `reviews.php` с XSS-пейлоадом
