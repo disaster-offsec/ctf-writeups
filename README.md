@@ -75,11 +75,11 @@ Solved: 29/51 · drafts: 16 · no writeup: 6
 
 ## Platforms & trainings
 
-Solved: 40/40
+Solved: 41/41
 
 | Folder                                      | Done  | Draft | Last commit |
 |---------------------------------------------|-------|-------|-------------|
-| [cyberdefenders](cyberdefenders/)           | 2/2   | —     | 2026-11-30  |
+| [cyberdefenders](cyberdefenders/)           | 3/3   | —     | 2026-12-01  |
 | [hackthebox](hackthebox/)                   | 6/6   | —     | 2026-11-23  |
 | [picoctf-trainings](picoctf-trainings/)     | 22/22 | —     | 2026-11-22  |
 | [standoff-bootcamp-7](standoff-bootcamp-7/) | 10/10 | —     | 2026-11-29  |
