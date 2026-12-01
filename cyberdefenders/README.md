@@ -4,10 +4,11 @@ Blue Team Labs (DFIR): дампы памяти, диски, pcap. Формат �
 Индекс ниже ведётся скриптом `tools/generate_index.py` — между маркерами руками не править.
 
 <!-- INDEX:START -->
-Solved: 2/2
+Solved: 3/3
 
 | Task                                 | Status | Last commit |
 |--------------------------------------|--------|-------------|
 | [BlackEnergy Lab](black-energy-lab/) | done   | 2026-11-30  |
+| [PsExec Hunt Lab](psexec-hunt-lab/)  | done   | 2026-12-01  |
 | [Redline Lab](redline-lab/)          | done   | 2026-11-30  |
 <!-- INDEX:END -->

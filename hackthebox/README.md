@@ -9,7 +9,7 @@ Solved: 6/6
 |----------------------------|--------|-------------|
 | [Cohort](cohort/)          | done   | 2026-11-22  |
 | [Dancing](dancing/)        | done   | 2026-11-22  |
-| [DoubleTake](doubletake/)  | done   | 2026-11-22  |
+| [DoubleTake](doubletake/)  | done   | 2026-11-23  |
 | [Fawn](fawn/)              | done   | 2026-11-22  |
 | [Meow](meow/)              | done   | 2026-11-22  |
 | [TwoMillion](two-million/) | done   | 2026-11-22  |
