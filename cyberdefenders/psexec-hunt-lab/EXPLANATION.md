@@ -52,57 +52,41 @@ SMB2 CREATE         \svcctl  (named pipe, RPC bind)
 
 ## Impact
 
-- **Полный компромат хоста.** Kernel-mode rootkit = абсолютный контроль. Malware может: читать/писать любую память, перехватывать сетевой трафик, скрывать себя от всех пользовательских средств, отключать антивирусы, кейлоггерить, делать скриншоты.
-- **Персистентность через драйвер.** Драйвер загружается при каждой загрузке системы через Service Control Manager. Удалить его без знания имени службы и пути к файлу крайне сложно.
-- **C2-канал через DLL.** `msxml3r.dll` реализует логику связи с C2-сервером: приём команд, exfiltration данных, загрузка дополнительных модулей (DDoS, file theft, encryption).
-- **Скрытность.** Rootkit перехватывает `NtQuerySystemInformation` — диспетчер задач, `tasklist`, `pslist` (без `psscan`) не видят `rootkit.exe`. Перехватывает `NtQueryDirectoryFile` — проводник и `dir` не видят файлы malware.
-- **Цепочки с другими техниками:** T1014 (Rootkit), T1055 (Process Injection), T1574.001 (DLL Search Order Hijacking), T1547.006 (Boot/Logon Autostart: Kernel Modules), T1071 (C2), T1486 (Data Encrypted for Impact, если используется модуль шифрования).
-
-В контексте реальных атак BlackEnergy (Украина 2015-2016): malware использовался для отключения энергосистемы — через SCADA-системы (ICS) операторы не могли управлять распределением электроэнергии, что привело к отключению света для ~230 000 человек.
+- **Полный контроль над каждой захваченной машиной.** PsExec исполняет команду от имени `SYSTEM` на целевом хосте (службы запускаются под LocalSystem).
+- **Эскалация и распространение по домену.** Одна украденная локальная админ-учётка превращается в цепочку: `SALES-PC` к `MARKETING-PC` и далее. В реальном инциденте это путь к Domain Controller и к `krbtgt`.
+- **Exfiltration и разрушение.** Через PsExec атакующий запускает любые утилиты: сбор хешей (`procdump lsass`), шифрование (ransomware), удаление бэкапов, отключение EDR.
+- **Цепочки с другими классами:**
+  - Credential access (T1003, LSASS dump) к PsExec с украденным хешем.
+  - Kerberoasting и AS-REP roasting к получению пароля к PsExec.
+  - Pass-the-Hash и Pass-the-Ticket к PsExec без plaintext-пароля.
+  - Ransomware deployment к PsExec как «доставщику» на каждую машину.
 
 ## Defenses
 
-1. **Driver Signature Enforcement + Secure Boot (первая линия).** DSE требует, чтобы каждый kernel-mode драйвер был подписан сертификатом, доверенным Microsoft. Secure Boot проверяет подпись загрузчика и ядра до передачи управления. BlackEnergy `str.sys` не имеет валидной подписи — на современной Windows он не загрузится. Работает на уровне firmware/hypervisor, malware не может это отключить из ring-3.
-
-2. **PatchGuard (KPP) (вторая линия).** Мониторит критические структуры ядра (SSDT, IDT, GDT, kernel callback tables) и вызывает BSOD (`CRITICAL_STRUCTURE_CORRUPTION`) при их модификации. Rootkit-хуки `NtQuerySystemInformation` будут обнаружены. Менее надёжен, чем DSE, потому что существуют техники обхода PatchGuard (например, через прямую модификацию памяти без использования официальных API, или через уязвимости в самом PatchGuard).
-
-3. **HVCI + VBS (третья линия).** Аппаратная защита: даже если malware получил RWX-регион, HVCI проверяет подпись каждой страницы перед исполнением. Неподписанный MZ-пейлоад в `svchost.exe` не запустится — `STATUS_INVALID_IMAGE_HASH`. Работает на уровне hypervisor.
-
-4. **WDAC в enforce-режиме (четвёртая линия).** Запрещает запуск бинарников из пользовательских путей и неподписанных DLL. Менее надёжна, потому что обходится через script-based атаки (PowerShell, mshta, wscript) — но в данном кейсе malware использует `.exe` и `.dll`, так что WDAC сработает.
-
-5. **EDR с kernel-callback (пятая линия).** CrowdStrike/SentinelOne/Defender используют `PsSetCreateProcessNotifyRoutine`, `ObRegisterCallbacks` — эти callback'и регистрируются на уровне ядра и не могут быть unhook'нуты из ring-3. Даже если rootkit перехватывает SSDT, EDR-колбэки продолжают работать.
-
-6. **Сетевые меры по умолчанию.** Windows Firewall с outbound-правилами, SmartScreen для неизвестных бинарников, Defender Network Protection блокирует соединение с known-bad IP из threat-intel.
+1. **Основная защита — LAPS и сегментация SMB.** Разные локальные админ-пароли на каждой машине ломают повторное использование credentials, а блокировка входящего 445 с пользовательских сегментов лишает PsExec транспорта. Это два независимых барьера, и оба должны быть включены.
+2. **SMB Signing и EPA (расширенная защита аутентификации).** Обязательное подписание SMB и EPA для RPC-каналов делают pass-the-hash и relay бесполезными — PsExec не сможет авторизоваться украденным NTLM-хешем.
+3. **AppLocker и WDAC (вторая линия).** Запрет исполнения `PSEXESVC.exe` и любого бинарника, записанного в `C:\Windows` вне доверенных источников. Менее надёжна, чем LAPS, потому что обходится через script-based атаки (PowerShell, WMI, `mshta`), но в чистом PsExec-сценарии срабатывает.
+4. **Мониторинг (третья линия).** Sysmon Event ID 13 и Security 4697 (создание службы) и 5140/5145 (доступ к ADMIN$ и IPC$) — алерт на паттерн «TREE_CONNECT ADMIN$ — CREATE PSEXESVC.exe — CreateService». Это ловит PsExec даже если бинарник подписан.
+5. **По умолчанию в современных Windows:** SMB signing по умолчанию включён на клиентах (но не обязателен на серверах до Windows 11 и Server 2022, где его можно сделать обязательным); `ADMIN$` и `IPC$` доступны только аутентифицированным админам; PsExec не блокируется ОС — это ответственность политик и EDR.
 
 ## Why defenses break
 
-Классы bypass'ов, которые использует malware этого типа:
+Классы bypass'ов — скелет задач этой категории:
 
-- **Bypass 1: RWX без HVCI.** Если на хосте не включён VBS/HVCI (по умолчанию выключен на многих рабочих станциях, особенно legacy), `PAGE_EXECUTE_READWRITE` работает штатно. Malware этим пользуется — выделяет RWX, грузит пейлоад, исполняет. Обход: включить HVCI.
-
-- **Bypass 2: DLL sideloading через имя.** WDAC может блокировать запуск из `AppData\Local\Temp`, но если malware кладёт `msxml3r.dll` в `C:\WINDOWS\system32\` (требуются права администратора), WDAC не срабатывает — путь легитимный. Обход: WDAC с rule для конкретных DLL-имён (block `msxml3r.dll` по hash).
-
-- **Bypass 3: Kernel rootkit на Windows XP.** На Windows XP нет ни DSE, ни PatchGuard, ни HVCI. Драйвер `str.sys` загружается без ограничений, хукает SSDT, скрывает всё. Обход: миграция на современную Windows с включёнными защитами.
-
-- **Bypass 4: Unhooking EDR.** Malware может перезаписать хуки EDR в `ntdll.dll` (техника Hell's Gate / Halo's Gate), чтобы `NtAllocateVirtualMemory` с RWX не триггерил алерт. Обход: EDR с kernel-callback (ObRegisterCallbacks, PsSetCreateProcessNotifyRoutine) — их нельзя unhook'нуть из ring-3.
-
-- **Bypass 5: Rootkit скрывает сетевые соединения.** Драйвер `str.sys` перехватывает `NtDeviceIoControlFile` для `AFD.sys` (Ancillary Function Driver for WinSock) — `netscan`/`netstat` не видят C2-соединения. Обход: сетевой мониторинг на уровне switch/span port, а не на хосте.
-
-- **Bypass 6: Process hollowing вместо простой инъекции.** Более продвинутые версии BlackEnergy используют process hollowing: создают `svchost.exe` в suspended state, вырезают его код через `NtUnmapViewOfSection`, инжектят свой пейлоад, resume. Для `pslist` процесс выглядит легитимно, но код полностью заменён. Обход: `ldrmodules` + `malfind` + `hollowprocesses` plugin.
+- **Bypass 1: SMB signing есть, но не обязателен.** Если на целевом сервере политика «Require SMB signing» выключена (частый случай на legacy и ICS-хостах), pass-the-hash работает, и PsExec проходит аутентификацию украденным хешем без plaintext-пароля. Защита есть, но не покрывает случай «сервер не требует подпись».
+- **Bypass 2: LAPS включён, но атакующий уже внутри домена.** LAPS защищает локальные админ-пароли, но если атакующий получил доменные credentials (или скомпрометировал DC), он может читать LAPS-пароли из AD через `ms-Mcs-AdmPwd` — то есть LAPS превращается в ещё один вектор, если ACL на атрибут не ограничен.
+- **Bypass 3: AppLocker в audit-режиме.** Многие среды держат AppLocker в audit из-за страха сломать бизнес-процессы. Тогда `PSEXESVC.exe` просто пишется в лог, но запускается. Защита «есть», но enforce отсутствует.
+- **Bypass 4: PsExec не нужен — есть WMI и WinRM и SCCM.** Если мониторинг заточен именно под `PSEXESVC.exe` и `ADMIN$`, атакующий переключается на `wmiexec` (WMI через RPC), `psexec.py`-аналоги, `Invoke-Command` (WinRM, 5985) или легитимный SCCM и Ansible. Паттерн «создание службы» остаётся, но транспорт другой — сигнатурный детект по имени файла не срабатывает.
+- **Bypass 5: Token manipulation и stolen session.** Атакующий может украсть активную NTLM или Kerberos-сессию легитимного админа (через `secretsdump` или `mimikatz`) и использовать её для PsExec, не имея ни пароля, ни хеша на руках — тогда и LAPS, и парольная политика не помогают, потому что сессия валидна.
 
 ## References
 
-- [Volatility 3 Documentation](https://volatility3.readthedocs.io/en/latest/)
-- [Microsoft: Driver Signature Enforcement](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing)
-- [Microsoft: Kernel Patch Protection](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/kernel-patch-protection)
-- [Microsoft: Virtualization-Based Security (VBS) and HVCI](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-vbs)
-- [Microsoft: Windows Defender Application Control (WDAC)](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac)
-- [MITRE ATT&CK — T1014 Rootkit](https://attack.mitre.org/techniques/T1014/)
-- [MITRE ATT&CK — T1055 Process Injection](https://attack.mitre.org/techniques/T1055/)
-- [MITRE ATT&CK — T1574.001 Hijack Execution Flow: DLL Search Order Hijacking](https://attack.mitre.org/techniques/T1574/001/)
-- [MITRE ATT&CK — T1547.006 Boot or Logon Autostart Execution: Kernel Modules and Extensions](https://attack.mitre.org/techniques/T1547/006/)
-- [ESET: BlackEnergy — From Botnet to Cyberweapon](https://www.welivesecurity.com/2014/10/08/blackenergy-sshdoor-attacks-against-ukrainian-media-and-energy-industry/)
-- [Dragos: BlackEnergy2 — Analysis of the Malware Used in the Ukraine Attack](https://dragos.com/blog/industry-news/blackenergy2-analysis/)
-- [Hell's Gate: Direct Syscalls & Unhooking](https://github.com/am0nsec/HellsGate)
-- [CyberDefenders — BlackEnergy Lab](https://cyberdefenders.org/blueteam-ctf-challenges/blackenergy/)
+- [Sysinternals PsExec](https://learn.microsoft.com/en-us/sysinternals/downloads/psexec)
+- [MITRE ATT&CK — T1021.002 SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002/)
+- [MITRE ATT&CK — T1570 Lateral Movement](https://attack.mitre.org/techniques/T1570/)
+- [MITRE ATT&CK — T1003 OS Credential Dumping](https://attack.mitre.org/techniques/T1003/)
+- [Microsoft — Local Administrator Password Solution (LAPS)](https://learn.microsoft.com/en-us/security/compass/privileged-access-deployment)
+- [Microsoft — SMB Signing and Extended Protection for Authentication](https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview)
+- [Impacket — psexec.py (аналог PsExec для атак)](https://github.com/fortra/impacket/blob/master/examples/psexec.py)
 - [Sysmon Event IDs reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- [CyberDefenders — PsExec Hunt Lab](https://cyberdefenders.org/blueteam-ctf-challenges/psexec-hunt/)
