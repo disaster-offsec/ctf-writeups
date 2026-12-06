@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>КЛИР — Реестр расчётных пакетов</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>КЛИР</strong><small>settlement workspace</small></div>
+      </div>
+      <div class="sidebar-label">РАБОЧАЯ ОБЛАСТЬ</div>
+      <nav class="sidebar-nav" aria-label="Разделы">
+        <a class="nav-item active" href="#registry"><span class="nav-icon">▦</span>Реестр пакетов</a>
+        <a class="nav-item" href="#workbench"><span class="nav-icon">◫</span>Предварительная сверка</a>
+        <a class="nav-item" href="#delivery"><span class="nav-icon">↗</span>Журнал выдачи</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="service-status"><span class="status-dot"></span> Шлюз доступен</div>
+        <div class="sidebar-profile">
+          <div class="avatar">PG</div>
+          <div><strong>Partner Gateway</strong><small>KL-OPS-07 · внешний контур</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs">Операции <span>/</span> Пакеты <span>/</span> Обзор</div>
+        <div class="topbar-right"><span class="environment">PARTNER ENVIRONMENT</span><span class="separator"></span><span>Контур 07</span></div>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">РАСЧЁТНЫЙ КОНТУР · 19 ОКТЯБРЯ 2026</div>
+            <h1>Реестр расчётных пакетов</h1>
+            <p>Проверка корректности и подготовка квитанций для маршрутов партнёрского обмена.</p>
+          </div>
+          <div class="header-stamp"><div class="stamp-indicator"></div><div><strong>Сервис активен</strong><span>Последняя синхронизация: локально</span></div></div>
+        </div>
+
+        <section class="metrics" aria-label="Показатели">
+          <div class="metric"><span>Зарегистрировано пакетов</span><strong id="metric-total">—</strong><small>Текущий расчётный цикл</small></div>
+          <div class="metric"><span>Доступно партнёру</span><strong id="metric-public">—</strong><small>Предварительная проверка</small></div>
+          <div class="metric"><span>Ограниченный доступ</span><strong id="metric-restricted">—</strong><small>Требуется внутренний контур</small></div>
+        </section>
+
+        <section class="panel" id="registry">
+          <div class="panel-heading">
+            <div><h2>Пакеты в обработке</h2><p>Метаданные доступны всем участникам согласования</p></div>
+            <span class="panel-tag">CYCLE 2610</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>ИДЕНТИФИКАТОР</th><th>НАЗНАЧЕНИЕ</th><th>КОНТУР</th><th>ОКНО</th><th>ЗАПИСЕЙ</th><th>СОСТОЯНИЕ</th></tr></thead>
+              <tbody id="registry-rows"><tr><td colspan="6" class="loading">Загрузка реестра…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span>Данные носят учётный характер и не содержат содержимое пакетов.</span><span id="registry-count">0 записей</span></div>
+        </section>
+
+        <div class="columns">
+          <section class="panel workbench-panel" id="workbench">
+            <div class="panel-heading"><div><h2>Предварительная сверка</h2><p>Сформируйте проверочную квитанцию по доступному пакету</p></div><span class="step-label">01 / 03</span></div>
+            <form id="preview-form" class="form">
+              <label for="batch-select">Расчётный пакет</label>
+              <select id="batch-select" required></select>
+              <label for="case-ref">Идентификатор обращения</label>
+              <input id="case-ref" type="text" value="CASE-2026-03148" spellcheck="false" required>
+              <div class="field-note">Доступна сводка без вложений. Квитанция действительна 15 минут.</div>
+              <button class="primary-button" type="submit" id="preview-button">Подготовить квитанцию <span>→</span></button>
+            </form>
+            <div class="receipt-area" id="receipt-area" hidden>
+              <div class="receipt-header"><span class="success-indicator"></span><strong>Квитанция подготовлена</strong></div>
+              <div class="receipt-subtitle">Номер пакета: <span id="receipt-batch"></span></div>
+              <div class="receipt-token" id="receipt-token"></div>
+              <button type="button" id="copy-receipt" class="plain-button">Скопировать квитанцию</button>
+            </div>
+          </section>
+
+          <section class="panel dispatch-panel" id="delivery">
+            <div class="panel-heading"><div><h2>Выдача материалов</h2><p>Получение подтверждённого экземпляра для учётного маршрута</p></div><span class="step-label">02–03 / 03</span></div>
+            <div class="route-card"><div class="route-icon">↗</div><div><strong>Dispatch Gateway</strong><small>Формат: handover-json · аттестация v3</small></div><span class="route-version">v3.1</span></div>
+            <div class="info-line"><span>Канал</span><strong>Partner API</strong></div>
+            <div class="info-line"><span>Назначение</span><strong>Документы расчётного цикла</strong></div>
+            <div class="info-line"><span>Ожидаемый допуск</span><strong>Подтверждение выдачи</strong></div>
+            <p class="dispatch-help">Для запроса нужны подтверждённый контекст обращения и цепочка подписанных квитанций. Предварительная сверка не предоставляет права выдачи. Контроль по реестру и разрешение маршрута обрабатываются отдельно.</p>
+            <button id="export-button" class="secondary-button" type="button" disabled>Запросить выдачу <span>↗</span></button>
+            <div class="export-status" id="export-status">Сначала подготовьте квитанцию.</div>
+          </section>
+        </div>
+
+        <section class="panel log-panel" id="log">
+          <div class="panel-heading"><div><h2>Ответы шлюза</h2><p>Последний запрос от текущей рабочей области</p></div><button class="text-action" type="button" id="clear-log">Очистить</button></div>
+          <pre id="response-log">Ожидание запроса…</pre>
+        </section>
+        <footer class="page-footer"><span>КЛИР / Settlement Infrastructure</span><span>Edge build 3.1.07 · external operator access</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
