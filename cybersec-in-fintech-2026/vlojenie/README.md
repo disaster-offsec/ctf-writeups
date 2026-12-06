@@ -548,7 +548,8 @@ $ curl -s ".../filemanager.php?mode=delete&path=/js/filemanager/uploads/poc_a1b2
 ## Artifacts
 
 - `exploit.py` — PoC: полная цепочка одной командой (`pip install requests; python3 exploit.py --target http://89.108.127.99:8094`), с очисткой за собой
-- `fig1.png` — схема атаки
+- `fig2.png` — ui-файл менеджера
+- `fig1.png` — api
 - `recon.png` — скриншот публичного портала
 - `EXPLANATION.md` — теория по классам уязвимостей (path traversal / unrestricted upload / SSRF)
 
