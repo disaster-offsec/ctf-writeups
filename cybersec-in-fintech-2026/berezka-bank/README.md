@@ -84,7 +84,7 @@ Enter Operator / Auditor Identifier: operator
 Select action >
 ```
 
-![recon.png](recon.png)
+_Скриншот `recon.png` — добавить файл в папку таска._
 
 (скрин: окно терминала с баннером и меню; все пять пунктов читаются)
 
@@ -137,7 +137,7 @@ $ objdump -d -M intel --no-show-raw-insn chall > chall.asm
 - audit: проверяет только `orders[idx] != 0`, флаг is_revoked не смотрит вовсе; `write(1, orders[idx], order_sizes[idx])` - отдаёт весь буфер, даже если он освобождён;
 - amend: если запись отозвана, отказ при uaf_write_uses > 0, иначе uaf_write_uses++ (ровно одна правка за сессию); `read(0, orders[idx], order_sizes[idx])` - пишет в буфер, даже если он освобождён.
 
-![fig1.png](fig1.png)
+_Скриншот `fig1.png` — добавить файл в папку таска._
 
 (скрин: revoke_order.part.0 в дизасматоре; в одном кадре должно быть видно: call free, затем is_revoked[idx] = 1 и revoke_count++, и отсутствие записи в orders[idx])
 
@@ -291,7 +291,7 @@ SYSTEM = libc + 0x05c5c0     # 0x7f1201bf15c0
 VFJ    = libc + 0x217228     # 0x7f1201dac228, _IO_wfile_jumps
 ```
 
-![fig2.png](fig2.png)
+_Скриншот `fig2.png` — добавить файл в папку таска._
 
 (скрин: python-сессия, где видны дампы audit шагов 4-5, значения a_next/b_next/fd и вычисленные A, B, H0, libc)
 
@@ -403,7 +403,7 @@ CFF365{FAKE_TEST_FLAG}
 CTF365{b3r3zk4_b4nk_h0u53_0f_4ppl3_2_y0u_@re_c00l}
 ```
 
-![fig3.png](fig3.png)
+_Скриншот `fig3.png` — добавить файл в папку таска._
 
 (скрин: терминал с выводом id и флагом)
 
