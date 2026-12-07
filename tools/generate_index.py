@@ -37,6 +37,8 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+import check_titles  # noqa: E402  (FENCE_RE, strip_index — для strip_code_blocks)
+
 ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE_TOP = {"tools", "templates", ".git", ".github"}
 PORTSWIGGER = "portswigger"
@@ -64,6 +66,7 @@ EVENT_TITLES = {
     "liga-ctf-r1": "Лига CTF (раунд 1)",
     "avitoctf": "AvitoCTF",
     "kubok-ctf": "Кубок CTF",
+    "cybersec-in-fintech": "Кибербезопасность в финансах (CTF 365)",
     "bootcamp": "Standoff Bootcamp",
     "flare-on": "Flare-On",
     "hackthebox": "Hack The Box",
@@ -200,6 +203,30 @@ def tasks_of(d: Path) -> list[Path]:
 
 # --- статусы и прогресс ---
 
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+
+
+def strip_code_blocks(text: str) -> str:
+    """Убрать код-блоки и инлайн-код: как это видит рендер.
+
+    Тот же принцип, что у check_writeups.readable(): слово «draft»/«TODO»
+    внутри кода (эндпоинт attestations/draft, curl-примеры) — контент,
+    а не маркер черновика."""
+    keep, inb, olen = [], False, 3
+    for line in check_titles.strip_index(text).splitlines():
+        m = check_titles.FENCE_RE.match(line)
+        if m:
+            marker, ticks, info = m.group(2), m.group(3), (m.group(4) or "").strip()
+            if not inb:
+                inb, olen = True, len(ticks)
+            elif not marker and not info and len(ticks) >= olen:
+                inb = False
+            continue
+        if not inb:
+            keep.append(line)
+    return INLINE_CODE_RE.sub("", "\n".join(keep))
+
+
 def task_status(d: Path) -> str:
     """done / draft (маркер черновика в README) / — (README нет)."""
     rp = d / "README.md"
@@ -209,7 +236,7 @@ def task_status(d: Path) -> str:
         text = rp.read_text(encoding="utf-8")
     except Exception:
         return STATUS_MISSING
-    return STATUS_DRAFT if DRAFT_MARK.search(text) else STATUS_DONE
+    return STATUS_DRAFT if DRAFT_MARK.search(strip_code_blocks(text)) else STATUS_DONE
 
 
 def stats(tasks: list[Path]) -> tuple[int, int, int]:

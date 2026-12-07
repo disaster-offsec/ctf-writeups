@@ -494,7 +494,7 @@ $ curl -s -X POST http://89.108.127.99:8101/api/v3/dispatch/exports \
 CTF365{pr3v13w_1s_n0t_r3l34s3_4uth}
 ```
 
-![fig3.png](fig3.png)
+_Скриншот `fig3.png` — добавить файл в папку таска._
 
 > Скрин: fig3.png - финал: декод release-квитанции (batch_ref=JRN-2610-084) и ответ export с review.control_mark и флагом. Этого кадра достаточно как proof.
 

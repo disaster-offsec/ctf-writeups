@@ -204,7 +204,7 @@ effective = dispatch["attestation"]
 
 Авторизация (`eligible`) выполнена над verified-копией. Значит, если в теле положить два ключа `attestation`, проверяется первый (подписанный inspect), а исполняется второй (seal с украденными на шаге 2 секретами). Проверки равенства на effective идут против значений, которые у нас уже есть.
 
-Собираем `payload.json`. Первая копия `attestation` — дословно объект из ответа draft (порядок полей не важен: сервер сам канонизирует перед HMAC; важно не менять состав полей и значения, иначе подпись разойдется). Вторая копия — seal с секретами из шага 2:
+Собираем `payload.json`. Первая копия `attestation` — дословно объект из ответа `draft` (порядок полей не важен: сервер сам канонизирует перед HMAC; важно не менять состав полей и значения, иначе подпись разойдется). Вторая копия — seal с секретами из шага 2:
 
 ```json
 {"attestation":{"window":"2026-10-16","subject":"analyst:shift-a","case_ref":"RCL-2610-0042-REVIEW","receipt_ref":"OBS-2610-042","scope":"inspect"},"signature":"ae6ba6964c60da0be70ffa209551073beb2aec85a3a86ff0ca23eee7a899a8aa","attestation":{"window":"2026-10-16","subject":"analyst:shift-a","case_ref":"RCL-2610-0042-E41C091A34D1","receipt_ref":"ARC-315505E1118E44EAF4383FD4","scope":"seal"}}
