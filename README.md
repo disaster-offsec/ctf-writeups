@@ -55,11 +55,11 @@ GitHub `blob`/`tree`-URL и корневые пути переводит в от
 <!-- INDEX:START -->
 ## PortSwigger Academy
 
-Solved: 31/31
+Solved: 33/33
 
 | Folder                      | Done  | Draft | Last commit |
 |-----------------------------|-------|-------|-------------|
-| [portswigger](portswigger/) | 31/31 | —     | 2026-11-22  |
+| [portswigger](portswigger/) | 33/33 | —     | 2026-12-09  |
 
 ## CTF events
 

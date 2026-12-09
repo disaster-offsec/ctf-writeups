@@ -9,27 +9,27 @@ Solved: 5/23 · drafts: 18
 
 | Task                                          | Status | Last commit |
 |-----------------------------------------------|--------|-------------|
-| [КЛИР: все сошлось](KLIR/)                    | done   | 2026-12-06  |
 | [Банк Березка](berezka-bank/)                 | done   | 2026-12-07  |
 | [Дежурный отчет](dejunriy-report/)            | draft  | 2026-12-07  |
-| [Документы по финтеху](dokumenty-po-fintehu/) | draft  | -           |
-| [Доверяй, но сверяй](doveryai-no-sveryai/)    | done   | 2026-12-06  |
-| [Агент мониторинга GoodBank](goodbank-agent/) | draft  | -           |
+| [Документы по финтеху](dokumenty-po-fintehu/) | draft  | 2026-12-07  |
+| [Доверяй, но сверяй](doveryai-no-sveryai/)    | done   | 2026-12-07  |
+| [Агент мониторинга GoodBank](goodbank-agent/) | draft  | 2026-12-07  |
 | [Просто открыл документ](just-open-doc/)      | done   | 2026-12-06  |
-| [Касса без кассира](kassa-bez-kassira/)       | draft  | -           |
-| [Контрольный прогон](kontrolnyy-progon/)      | draft  | -           |
-| [Квитанция](kvitancia/)                       | draft  | -           |
-| [Меридиан](meridian/)                         | draft  | -           |
+| [Касса без кассира](kassa-bez-kassira/)       | draft  | 2026-12-07  |
+| [КЛИР: все сошлось](KLIR/)                    | done   | 2026-12-07  |
+| [Контрольный прогон](kontrolnyy-progon/)      | draft  | 2026-12-07  |
+| [Квитанция](kvitancia/)                       | draft  | 2026-12-07  |
+| [Меридиан](meridian/)                         | draft  | 2026-12-07  |
 | [Фантомный акцент](phantom-accent/)           | draft  | 2026-12-07  |
-| [Проблема в ATM](problema-v-atm/)             | draft  | -           |
-| [Пропажа](propazha/)                          | draft  | -           |
-| [Слепая зона](slepaya-zona/)                  | draft  | -           |
-| [Слева направо](sleva-napravo/)               | draft  | -           |
-| [Срез шума: контрольный след](srez-shuma/)    | draft  | -           |
-| [Сверка пройдена](sverka-proydena/)           | draft  | -           |
-| [Теневой транзит](tenevoy-tranzit/)           | draft  | -           |
-| [Тихий маршрут](tihiy-marshrut/)              | draft  | -           |
-| [Точка невозврата](tochka-nevozvrata/)        | draft  | -           |
-| [Точка сверки](tochka-sverki/)                | draft  | -           |
-| [Вложение](vlojenie/)                         | done   | 2026-12-06  |
+| [Проблема в ATM](problema-v-atm/)             | draft  | 2026-12-07  |
+| [Пропажа](propazha/)                          | draft  | 2026-12-07  |
+| [Слепая зона](slepaya-zona/)                  | draft  | 2026-12-07  |
+| [Слева направо](sleva-napravo/)               | draft  | 2026-12-07  |
+| [Срез шума: контрольный след](srez-shuma/)    | draft  | 2026-12-07  |
+| [Сверка пройдена](sverka-proydena/)           | draft  | 2026-12-07  |
+| [Теневой транзит](tenevoy-tranzit/)           | draft  | 2026-12-07  |
+| [Тихий маршрут](tihiy-marshrut/)              | draft  | 2026-12-07  |
+| [Точка невозврата](tochka-nevozvrata/)        | draft  | 2026-12-07  |
+| [Точка сверки](tochka-sverki/)                | draft  | 2026-12-07  |
+| [Вложение](vlojenie/)                         | done   | 2026-12-07  |
 <!-- INDEX:END -->
