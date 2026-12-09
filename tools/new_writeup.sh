@@ -16,6 +16,23 @@ if [ "$#" -ne 3 ]; then
 fi
 
 CLASS="$1"; SLUG="$2"; TITLE="$3"
+
+# Нормализация пути: понимаем и PowerShell-стиль (.\portswigger\sqli\), и обычный (portswigger/sqli).
+# Без этого хвостовой \ доезжает до sed и экранирует разделитель | ->
+# "unterminated `s' command" -> скрипт умирает, оставив пустой README.
+CLASS="${CLASS//\\//}"            # обратные слеши -> прямые
+CLASS="${CLASS#.\/}"              # снять ведущий ./
+while [[ "$CLASS" == */ ]]; do CLASS="${CLASS%/}"; done   # снять хвостовые /
+
+if [[ -z "$CLASS" || "$CLASS" == /* ]]; then
+    echo "Ошибка: путь класса должен быть относительным, например portswigger/sqli"
+    exit 1
+fi
+case "$CLASS" in
+    *//*|./*|*/../*|*/./*)
+        echo "Ошибка: кривые компоненты пути в '$CLASS'"; exit 1;;
+esac
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TARGET="$ROOT/$CLASS/$SLUG"
 TPL="$ROOT/templates"
@@ -27,9 +44,11 @@ fi
 if [ -e "$TARGET" ]; then
     echo "Ошибка: $TARGET уже существует."; exit 1
 fi
-if [ ! -f "$TPL/writeup-README.md" ]; then
-    echo "Ошибка: не найден шаблон $TPL/writeup-README.md"; exit 1
-fi
+for tpl in writeup-README.md writeup-EXPLANATION.md; do
+    if [ ! -s "$TPL/$tpl" ]; then
+        echo "Ошибка: шаблон $TPL/$tpl отсутствует или пуст"; exit 1
+    fi
+done
 
 mkdir -p "$TARGET"
 DATE="$(date +%d.%m.%Y)"
@@ -43,6 +62,13 @@ sed -e "s|{{TITLE}}|$TITLE|g" \
     -e "s|{{CLASS}}|$CLASS|g" \
     -e "s|{{DATE}}|$DATE|g" \
     "$TPL/writeup-EXPLANATION.md" > "$TARGET/EXPLANATION.md"
+
+# Страховка: файлы обязаны быть непустыми, иначе молча получим заглушку-пустышку.
+for f in README.md EXPLANATION.md; do
+    if [ ! -s "$TARGET/$f" ]; then
+        echo "Ошибка: $f получился пустым — подстановка шаблона сломалась."; exit 1
+    fi
+done
 
 echo "Создано: $TARGET/README.md"
 echo "Создано: $TARGET/EXPLANATION.md"
