@@ -55,11 +55,11 @@ GitHub `blob`/`tree`-URL и корневые пути переводит в от
 <!-- INDEX:START -->
 ## PortSwigger Academy
 
-Solved: 33/33
+Solved: 35/35
 
 | Folder                      | Done  | Draft | Last commit |
 |-----------------------------|-------|-------|-------------|
-| [portswigger](portswigger/) | 33/33 | —     | 2026-12-09  |
+| [portswigger](portswigger/) | 35/35 | —     | 2026-12-11  |
 
 ## CTF events
 
@@ -68,7 +68,7 @@ Solved: 34/74 · drafts: 34 · no writeup: 6
 | Folder                                                | Done  | Draft | Last commit |
 |-------------------------------------------------------|-------|-------|-------------|
 | [avitoctf-2026](avitoctf-2026/)                       | 2/2   | —     | 2026-12-01  |
-| [cybersec-in-fintech-2026](cybersec-in-fintech-2026/) | 5/23  | 18    | 2026-12-07  |
+| [cybersec-in-fintech-2026](cybersec-in-fintech-2026/) | 5/23  | 18    | 2026-12-09  |
 | [flare-on-2014](flare-on-2014/)                       | 1/7   | —     | 2026-12-01  |
 | [kubok-ctf-2026](kubok-ctf-2026/)                     | 5/9   | 4     | 2026-12-01  |
 | [liga-ctf-r1-2026](liga-ctf-r1-2026/)                 | 5/17  | 12    | 2026-11-22  |
