@@ -318,5 +318,7 @@ SELECT f();</code></pre></td>
 | [Lab: Blind SQL injection with time delays](12-blind-sqli/)                                                        | done   | 2026-11-22  |
 | [Lab: SQL injection UNION attack, finding a column containing text](13-union-sqli/)                                | done   | 2026-12-09  |
 | [Lab: Visible error-based SQL injection](14-error-based-sqli/)                                                     | done   | 2026-12-09  |
+| [Lab: Blind SQL injection with time delays and information retrieval](15-blind-time-delays/)                       | done   | 2026-12-11  |
+| [Lab: SQL injection with filter bypass via XML encoding](16-sqli-bypass-XML/)                                      | done   | 2026-12-11  |
 
 <!-- INDEX:END -->

@@ -9,6 +9,7 @@ Solved: 5/23 · drafts: 18
 
 | Task                                          | Status | Last commit |
 |-----------------------------------------------|--------|-------------|
+| [КЛИР: все сошлось](KLIR/)                    | done   | 2026-12-07  |
 | [Банк Березка](berezka-bank/)                 | done   | 2026-12-07  |
 | [Дежурный отчет](dejunriy-report/)            | draft  | 2026-12-07  |
 | [Документы по финтеху](dokumenty-po-fintehu/) | draft  | 2026-12-07  |
@@ -16,7 +17,6 @@ Solved: 5/23 · drafts: 18
 | [Агент мониторинга GoodBank](goodbank-agent/) | draft  | 2026-12-07  |
 | [Просто открыл документ](just-open-doc/)      | done   | 2026-12-06  |
 | [Касса без кассира](kassa-bez-kassira/)       | draft  | 2026-12-07  |
-| [КЛИР: все сошлось](KLIR/)                    | done   | 2026-12-07  |
 | [Контрольный прогон](kontrolnyy-progon/)      | draft  | 2026-12-07  |
 | [Квитанция](kvitancia/)                       | draft  | 2026-12-07  |
 | [Меридиан](meridian/)                         | draft  | 2026-12-07  |
