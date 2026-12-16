@@ -17,7 +17,7 @@
 CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}
 ```
 
-![Цепочка атаки](img/fig01.png)
+![Цепочка атаки](fig01.png)
 
 ## Recon
 
