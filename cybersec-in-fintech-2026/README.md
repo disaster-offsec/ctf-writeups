@@ -5,31 +5,31 @@
 Райтапы: TL;DR → Steps → Why it works → Defense. Индекс ниже ведётся скриптом `tools/generate_index.py` — между маркерами руками не править.
 
 <!-- INDEX:START -->
-Solved: 5/23 · drafts: 18
+Solved: 11/23 · drafts: 12
 
-| Task                                          | Status | Last commit |
-|-----------------------------------------------|--------|-------------|
-| [КЛИР: все сошлось](KLIR/)                    | done   | 2026-12-07  |
-| [Банк Березка](berezka-bank/)                 | done   | 2026-12-07  |
-| [Дежурный отчет](dejunriy-report/)            | draft  | 2026-12-07  |
-| [Документы по финтеху](dokumenty-po-fintehu/) | draft  | 2026-12-07  |
-| [Доверяй, но сверяй](doveryai-no-sveryai/)    | done   | 2026-12-07  |
-| [Агент мониторинга GoodBank](goodbank-agent/) | draft  | 2026-12-07  |
-| [Просто открыл документ](just-open-doc/)      | done   | 2026-12-06  |
-| [Касса без кассира](kassa-bez-kassira/)       | draft  | 2026-12-07  |
-| [Контрольный прогон](kontrolnyy-progon/)      | draft  | 2026-12-07  |
-| [Квитанция](kvitancia/)                       | draft  | 2026-12-07  |
-| [Меридиан](meridian/)                         | draft  | 2026-12-07  |
-| [Фантомный акцент](phantom-accent/)           | draft  | 2026-12-07  |
-| [Проблема в ATM](problema-v-atm/)             | draft  | 2026-12-07  |
-| [Пропажа](propazha/)                          | draft  | 2026-12-07  |
-| [Слепая зона](slepaya-zona/)                  | draft  | 2026-12-07  |
-| [Слева направо](sleva-napravo/)               | draft  | 2026-12-07  |
-| [Срез шума: контрольный след](srez-shuma/)    | draft  | 2026-12-07  |
-| [Сверка пройдена](sverka-proydena/)           | draft  | 2026-12-07  |
-| [Теневой транзит](tenevoy-tranzit/)           | draft  | 2026-12-07  |
-| [Тихий маршрут](tihiy-marshrut/)              | draft  | 2026-12-07  |
-| [Точка невозврата](tochka-nevozvrata/)        | draft  | 2026-12-07  |
-| [Точка сверки](tochka-sverki/)                | draft  | 2026-12-07  |
-| [Вложение](vlojenie/)                         | done   | 2026-12-07  |
+| Task                                                   | Status | Last commit |
+|--------------------------------------------------------|--------|-------------|
+| [КЛИР: все сошлось](KLIR/)                             | done   | 2026-12-16  |
+| [Банк Березка](berezka-bank/)                          | done   | 2026-12-16  |
+| [Дежурный отчет](dejunriy-report/)                     | draft  | 2026-12-07  |
+| [Документы по финтеху](dokumenty-po-fintehu/)          | done   | 2026-12-16  |
+| [Доверяй, но сверяй](doveryai-no-sveryai/)             | done   | 2026-12-16  |
+| [CTF365 — Агент мониторинга GoodBank](goodbank-agent/) | done   | 2026-12-16  |
+| [Просто открыл документ](just-open-doc/)               | done   | 2026-12-06  |
+| [Касса без кассира](kassa-bez-kassira/)                | draft  | 2026-12-16  |
+| [Контрольный прогон](kontrolnyy-progon/)               | draft  | 2026-12-16  |
+| [Квитанция — CTF 365](kvitancia/)                      | done   | 2026-12-16  |
+| [Меридиан](meridian/)                                  | draft  | 2026-12-16  |
+| [Фантомный акцепт](phantom-accent/)                    | done   | 2026-12-16  |
+| [Проблема в ATM](problema-v-atm/)                      | draft  | 2026-12-16  |
+| [Пропажа](propazha/)                                   | done   | 2026-12-16  |
+| [Слепая зона](slepaya-zona/)                           | draft  | 2026-12-16  |
+| [Слева направо](sleva-napravo/)                        | draft  | 2026-12-16  |
+| [Срез шума: контрольный след](srez-shuma/)             | draft  | 2026-12-16  |
+| [Сверка пройдена](sverka-proydena/)                    | draft  | 2026-12-16  |
+| [Теневой транзит](tenevoy-tranzit/)                    | done   | 2026-12-16  |
+| [Тихий маршрут](tihiy-marshrut/)                       | draft  | 2026-12-16  |
+| [Точка невозврата](tochka-nevozvrata/)                 | draft  | 2026-12-16  |
+| [Точка сверки](tochka-sverki/)                         | draft  | 2026-12-16  |
+| [Вложение](vlojenie/)                                  | done   | 2026-12-16  |
 <!-- INDEX:END -->
