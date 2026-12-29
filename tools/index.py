@@ -124,7 +124,7 @@ def totals_line(d: Path, memo: dict) -> str:
     return line
 
 
-def branch_table(d: Path, memo: dict) -> list[str]:
+def branch_table(d: Path, memo: dict, base: Path) -> list[str]:
     """Таблица детей-контейнеров: | Раздел | done | draft |."""
     kids = [k for k in subdirs(d) if classify(k, memo) == "branch"]
     if not kids:
@@ -132,12 +132,13 @@ def branch_table(d: Path, memo: dict) -> list[str]:
     lines = [f"| {COL_GROUP} | {COL_DONE} | {COL_DRAFT} |", "|---|---|---|"]
     for k in kids:
         done, draft = totals(k, memo)
-        lines.append(f"| [{md_escape(k.name)}/]({k.name}/) | {done}/{done + draft} | "
+        rel_path = k.relative_to(base)
+        lines.append(f"| [{md_escape(k.name)}/]({rel_path}/) | {done}/{done + draft} | "
                      f"{draft if draft else '—'} |")
     return lines
 
 
-def tasks_table(d: Path, memo: dict) -> list[str]:
+def tasks_table(d: Path, memo: dict, base: Path) -> list[str]:
     """Таблица прямых детей-тапок: | Задача | Статус |."""
     tasks = [k for k in subdirs(d) if classify(k, memo) == "task"]
     if not tasks:
@@ -145,7 +146,8 @@ def tasks_table(d: Path, memo: dict) -> list[str]:
     lines = [f"| {COL_TASK} | Статус |", "|---|---|"]
     for t in tasks:
         status = header_of(t).get("Статус", "—").strip() or "—"
-        lines.append(f"| [{task_title(t)}]({md_escape(t.name)}/) | {status} |")
+        rel_path = t.relative_to(base)
+        lines.append(f"| [{task_title(t)}]({rel_path}/) | {status} |")
     return lines
 
 
@@ -160,13 +162,13 @@ def block_for(d: Path, memo: dict, is_root: bool) -> list[str]:
                 lines.append(f"## {title}")
                 lines.append(totals_line(sub, memo))
                 lines.append("")
-                lines += branch_table(sub, memo)
+                lines += branch_table(sub, memo, ROOT)  # база = ROOT для корневого README
                 lines.append("")
         return lines
     lines.append(totals_line(d, memo))
     lines.append("")
-    lines += branch_table(d, memo)
-    lines += tasks_table(d, memo)
+    lines += branch_table(d, memo, d)  # база = d для обычных контейнеров
+    lines += tasks_table(d, memo, d)   # база = d для обычных контейнеров
     return lines
 
 
