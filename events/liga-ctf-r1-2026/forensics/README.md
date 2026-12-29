@@ -1,11 +1,11 @@
 # forensics
 
 <!-- INDEX:START -->
-done: 1/1
+done: 3/3
 
 | Задача | Статус |
 |---|---|
-| [Can YOU handle it?](can-you-handle-it/) | solved |
+| [Can YOU handle it?](can-you-handle-it/) | done |
 | [Я просто хотел майнкрафт](i-just-wanted-minecraft/) | done |
-| [Сработка](srabotka/) | solved |
+| [Сработка](srabotka/) | done |
 <!-- INDEX:END -->
