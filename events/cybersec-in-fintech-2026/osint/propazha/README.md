@@ -29,7 +29,7 @@ GUID задачи — не случайный UUIDv4, а UUIDv8, в custom-по�
 
 GUID `6ad607e3-1e30-83eb-8f3e-12611f43866d` выглядит как обычный UUID, но третья группа начинается с `8`, а первая цифра четвёртой группы `8` (`0x8f3e → 1000 1111…`) даёт вариант `10xx`. Это не «случайный» v4, а **UUIDv8** (RFC 9562) — формат, в котором платформа сама определяет содержимое полей.
 
-```
+```console
 $ python3 uuid_decode_v2.py 6ad607e3-1e30-83eb-8f3e-12611f43866d
 version          = 8
 variant          = 10
@@ -43,7 +43,7 @@ ia_month_suffix  = 202610
 
 Результат:
 
-```
+```text
 custom_a (48 бит) = ts32 (32 бита unix-сек) + lo16 (16 бит миллисекунд)
 ts32 = 1792411619 → 2026-10-19 12:06:59 UTC, + lo16 = 7728 мс → 12:07:06.728 UTC
 ```
@@ -52,7 +52,7 @@ ts32 = 1792411619 → 2026-10-19 12:06:59 UTC, + lo16 = 7728 мс → 12:07:06.7
 
 Метка UUID — 15:07:06 МСК 19.10.2026. Вокруг неё в тот же день укладывается вся «сцена» задачи (даты видны на страницах без авторизации; unix-времена — в разметке профиля codeby):
 
-```
+```text
 14:19:05 МСК  codeby.net: регистрация аккаунта tstststststs (uid 310454)
 15:07:06 МСК  метка времени в UUID задачи
 15:14:04 МСК  загрузка item'а в Internet Archive (поле date в metadata)
@@ -65,7 +65,7 @@ ts32 = 1792411619 → 2026-10-19 12:06:59 UTC, + lo16 = 7728 мс → 12:07:06.7
 
 Подсказка «Из Интернет помнит всё» сначала ведёт в веб-архив. Проверяем и URL таска, и декой-профиль:
 
-```
+```console
 $ GET archive.org/wayback/available?url=hackerlab.pro/tasks/6ad607e3-1e30-83eb-8f3e-12611f43866d
 {"url": "hackerlab.pro/tasks/6ad607e3-…", "archived_snapshots": {}}
 
@@ -75,7 +75,7 @@ $ GET archive.org/wayback/available?url=example.com        # контроль р
 
 Контрольный запрос подтверждает, что API жив, а таск-страница снимков не имеет. CDX по всему домену тоже пуст — `hackerlab.pro` Wayback вообще не снимал. Зато профиль декоя заархивирован:
 
-```
+```console
 $ GET archive.org/wayback/available?url=codeby.net/members/tstststststs.310454
 {"archived_snapshots": {"closest": {"available": true, "status": "200",
  "url": "http://web.archive.org/web/20261205084606/https://codeby.net/members/tstststststs.310454/",
@@ -88,7 +88,7 @@ $ GET archive.org/wayback/available?url=codeby.net/members/tstststststs.310454
 
 Прямой ввод GUID в поиск ничего не даёт — ни полный GUID, ни короткий префикс, ни даже точный идентификатор:
 
-```
+```console
 $ GET archive.org/advancedsearch.php?q="6ad607e3-1e30-83eb-8f3e-12611f43866d" → NO ITEMS
 $ GET archive.org/advancedsearch.php?q="6ad607e3"                            → NO ITEMS
 $ GET archive.org/advancedsearch.php?q=identifier:"6ad-607e-3-1e-30-83eb-8f-3e-12611f-43866d_202610"
@@ -101,12 +101,12 @@ $ GET archive.org/advancedsearch.php?q=identifier:"6ad-607e-3-1e-30-83eb-8f-3e-1
 
 Идентификатор IA собирается из «сырого» имени файла: GUID без дефисов + суффикс месяца загрузки. Месяц мы уже знаем — из декода UUID (`ia_month_suffix = 202610`). Дефисы автор расставил нестандартно, но плоская строка совпадает с GUID байт в байт (группы: 3-4-1-2-2-4-2-2-6-6):
 
-```
+```text
 6ad607e3-1e30-83eb-8f3e-12611f43866d   ← GUID (8-4-4-4-12)
 6ad-607e-3-1e-30-83eb-8f-3e-12611f-43866d_202610   ← идентификатор item'а
 ```
 
-```
+```console
 $ GET archive.org/metadata/6ad-607e-3-1e-30-83eb-8f-3e-12611f-43866d_202610
 {
   "metadata": {
@@ -133,7 +133,7 @@ $ GET archive.org/metadata/6ad-607e-3-1e-30-83eb-8f-3e-12611f-43866d_202610
 
 На картинке — тёмная тема Telegram-чата, свой пузырь сообщения (иконки «копировать», «скачать», «изменить»), в нём и флаг:
 
-```
+```text
 CTF365{h1d_th3_fl4g_in_th3_ch4t}
 ```
 
@@ -141,7 +141,7 @@ CTF365{h1d_th3_fl4g_in_th3_ch4t}
 
 ### 7. Флаг
 
-```
+```text
 CTF365{h1d_th3_fl4g_in_th3_ch4t}
 ```
 

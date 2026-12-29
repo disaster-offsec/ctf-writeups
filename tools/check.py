@@ -93,8 +93,11 @@ def check_fences(text: str, problems: list) -> None:
     has_content = False
     
     for i, line in enumerate(text.splitlines(), 1):
-        # Убираем пробелы и символы цитирования в начале строки
+        # Убираем пробелы, символы цитирования и маркер элемента списка:
+        # GitHub рендерит «- ```py» внутри списка как ограду — считаем так же,
+        # иначе закрывающая «```» того же блока даёт ложный W3
         stripped = line.strip().lstrip('>').strip()
+        stripped = re.sub(r'^[-*+]\s+', '', stripped)
         
         # Проверяем, начинается ли строка с ограды (``` или ~~~)
         fence_info = None

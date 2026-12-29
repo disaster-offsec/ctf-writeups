@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | sqli |
-| **Сложность** | — |
+| **Сложность** | APPRENTICE |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/sql-injection/lab-login-bypass |
 
 ## Task
 

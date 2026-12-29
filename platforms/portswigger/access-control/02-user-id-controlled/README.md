@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | access-control |
-| **Сложность** | — |
+| **Сложность** | APPRENTICE |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter |
 
 Level: `APPRENTICE`
 

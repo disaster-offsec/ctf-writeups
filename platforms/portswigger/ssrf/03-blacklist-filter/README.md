@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | ssrf |
-| **Сложность** | — |
+| **Сложность** | PRACTITIONER |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/ssrf/lab-ssrf-with-blacklist-filter |
 
 ## Description
 

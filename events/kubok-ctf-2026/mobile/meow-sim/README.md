@@ -7,7 +7,7 @@
 | **Сложность** | medium(imho) |
 | **Статус** | done |
 | **Дата решения** | 31.10.2026 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://github.com/acisoru/ctfcup2026-quals/tree/main/mobile/schrodinger-cat |
 
 **Решивших:** 345 · **Формат:** Android APK (46 KiB)\
 **Флаг:** `ctfcup{cat_0bserv3r_92}`

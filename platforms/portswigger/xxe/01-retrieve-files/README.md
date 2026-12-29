@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | xxe |
-| **Сложность** | — |
+| **Сложность** | APPRENTICE |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-retrieve-files |
 
 ## Description
 

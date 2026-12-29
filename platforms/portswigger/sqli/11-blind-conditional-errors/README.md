@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | sqli |
-| **Сложность** | — |
+| **Сложность** | PRACTITIONER |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/sql-injection/blind/lab-conditional-errors |
 
 Level: `PRACTITIONER`
 

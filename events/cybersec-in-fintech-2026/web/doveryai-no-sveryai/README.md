@@ -28,7 +28,7 @@
 
 Структура исходников:
 
-```
+```text
 app/
   __init__.py        # FastAPI, SessionMiddleware (ключ генерится на старте), FLAG в app.state
   persistence.py     # данные: private/settlement-window.json (0600), ключ HMAC (0600), публичные отчеты
@@ -280,7 +280,7 @@ def reject_duplicates(pairs):
 
 Вывод прогона PoC:
 
-```
+```console
 $ python3 exploit.py
 
 === [1] auth/guest ===

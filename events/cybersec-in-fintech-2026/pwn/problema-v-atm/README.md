@@ -30,7 +30,7 @@ grep -nE "COPY|USER |WORKDIR|CMD|chmod" Dockerfile
 
 Результат:
 
-```
+```text
 atm_problem.elf: ELF 64-bit LSB executable, x86-64, ... dynamically linked, ... not stripped
 CTF365{FAKE_FLAG}
 CMD exec socat TCP-LISTEN:${PORT},reuseaddr,fork EXEC:"/home/ctf/atm_problem.elf",stderr
@@ -59,7 +59,7 @@ readelf -dW atm_problem.elf | grep -E "BIND_NOW|FLAGS" # RELRO
 
 Результат:
 
-```
+```text
   GNU_STACK      0x000000 ... RW  0x10        ← NX включён (стек не исполняемый)
   Type:          EXEC (Executable file)       ← нет PIE
   (пусто)                                     ← канарки нет
@@ -79,7 +79,7 @@ strings -t x atm_problem.elf | grep -aE "bin/sh|0451|SHELL|PIN-|CYBERBANK"
 
 Результат:
 
-```
+```text
 000000000040125b T approve_transaction      ← подозрительное имя, main его не звал
 00000000004012b8 T check_pin
 0000000000401321 T main
@@ -163,7 +163,7 @@ echo 0451 | ./atm_problem.elf; echo exit=$?
 
 Результат:
 
-```
+```text
 Segmentation fault
 exit=139
 ```
@@ -178,7 +178,7 @@ exit=139
 
 Результат:
 
-```
+```text
 [+] СЛУЖЕБНЫЙ РЕЖИМ АКТИВИРОВАН!
 [+] ВЫХОД В ИНЖЕНЕРНУЮ ОБОЛОЧКУ (SHELL)...
 CTF365{FAKE_FLAG}
@@ -199,7 +199,7 @@ exit=0
 
 Результат:
 
-```
+```text
 [+] СЛУЖЕБНЫЙ РЕЖИМ АКТИВИРОВАН!
 [+] ВЫХОД В ИНЖЕНЕРНУЮ ОБОЛОЧКУ (SHELL)...
 Segmentation fault
@@ -224,7 +224,7 @@ exit=139
 
 Результат:
 
-```
+```text
 [+] СЛУЖЕБНЫЙ РЕЖИМ АКТИВИРОВАН!
 [+] ВЫХОД В ИНЖЕНЕРНУЮ ОБОЛОЧКУ (SHELL)...
 CTF365{4tm_pr0bl3m_0v3rfl0w_pwn3d}

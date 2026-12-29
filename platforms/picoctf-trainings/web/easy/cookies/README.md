@@ -7,7 +7,7 @@
 | **Сложность** | Easy 40 pts |
 | **Статус** | done |
 | **Дата решения** | 19 июля 2026 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://play.picoctf.org/practice/challenge/173 |
 
 # Cookies
 
