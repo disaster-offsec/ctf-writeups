@@ -13,7 +13,7 @@
 
 «Корпоративный агент мониторинга» — инжектор с маскировкой под легитимный софт банка. Строки XOR-0x5A, TEA-ключ живёт в реестре (`HKCU\Software\GoodBank\UpdateKey`), 0x1000 байт шеллкода из `.data` патчатся ключом и внедряются в `svchost.exe` (`CreateRemoteThread`). Шеллкод снимает два слоя шифрования (TEA → RC4 `GoodBank_RC4_Key`), перебирает процессы, находит банковский клиент по `MD5("ibank2.exe")` из условия и RC4-расшифровывает 37-байтный блоб **именем целевого процесса**. Флаг:
 
-```
+```text
 CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}
 ```
 
@@ -41,7 +41,7 @@ md5sum GoodBank_Monitor.exe                     # Linux
 
 Результат:
 
-```
+```text
 MD5 GoodBank_Monitor.exe = eedf9e97e9207fbb67a688ae84a31c33   ← не b93157ce…!
 ```
 
@@ -67,7 +67,7 @@ GUI: открыть exe → вкладки **General / Sections / Imports**.
 
 Человеческий путь (без Ghidra): в HxD рядом с `svchost.exe` (офсет `0x18FC0`) бросается в глаза блок байт в диапазоне `0x09–0x74` с характерной структурой по 8–16 байт. Копирую блок в CyberChef и перебираю **XOR** с однобайтовым ключом `0x00–0xFF`; на `0x5A` всё читается:
 
-```
+```text
 файл-офсет 0x19000 = VA 0x140019C00   (RVA 0x19C00; .rdata: RVA 0x12000, raw 0x11400)
 
 0x140019C00, 16 байт → "GoodBank_RC4_Key"
@@ -125,13 +125,13 @@ memcpy(sc, DAT_14001da30, 0x1000);       // шеллкод из .data
 
 **Ключевой момент задания** — блок с `GetUserNameA`/`GetSystemTime`. Выглядит как «ключ зависит от пользователя и времени», но алгебра сворачивается в константы: `x ^ x = 0`, `(x<<3) & ~(x<<3) = 0`, `~h | h = 0xFFFFFFFF`. Проверяется руками в калькуляторе Windows (Hex, Dword). Значит **TEA-ключ один на все машины**:
 
-```
+```text
 11223344 55667788 99AABBCC DDEEFF00
 ```
 
 Дальше main ищет живой `svchost.exe` через Toolhelp32 (`OpenProcess(0x42A, FALSE, pid)`, где `0x42A` = `PROCESS_CREATE_THREAD|QUERY_INFORMATION|VM_OPERATION|VM_WRITE`); не находит — создаёт своего (`CreateProcessA` с `CREATE_NO_WINDOW`, путь через `ExpandEnvironmentStringsA`). Инъекция каноничная:
 
-```
+```c
 VirtualAllocEx(h, NULL, 0x1000, MEM_COMMIT|MEM_RESERVE, PAGE_EXECUTE_READWRITE)
 WriteProcessMemory(h, remote, sc, 0x1000, &written)   // проверка written == 0x1000
 CreateRemoteThread(h, NULL, 0, remote, NULL, 0, NULL) // старт с начала шеллкода
@@ -141,7 +141,7 @@ CreateRemoteThread(h, NULL, 0, remote, NULL, 0, NULL) // старт с нача�
 
 Смещение в файле считаю по секциям из PE-bear:
 
-```
+```text
 VA 0x14001DA30 − ImageBase 0x140000000 = RVA 0x1DA30
 .data: VA 0x1D000, raw 0x1BA00  →  файл-офсет = 0x1DA30 − 0x1D000 + 0x1BA00 = 0x1C430
 ```
@@ -199,7 +199,7 @@ CyberChef: `From Hex` (hex из HxD) → **RC4**, Passphrase `GoodBank_RC4_Key`,
 
 - **Цикл мониторинга**: `EnumProcesses(buf, 0x400, &n)` → до 100 PID; на каждый: `OpenProcess(0x42A, FALSE, pid)` → `K32GetModuleBaseNameA(h, NULL, name, 0x104)` → `strlwr(name)` → **MD5** (в функции видна инициализация `67452301 EFCDAB89 98BADCFE 10325476` и T-таблица `0xD76AA478`) → сравнение 16 байт с константой на стеке, которую stage2 загрузил в начале двумя `movabs`:
 
-```
+```text
 0x3E0E0F49CE5731B9F93F3FE394BFB3E0  (little-endian)
 = b9 31 57 ce 49 0f 0e 3e e0 b3 bf 94 e3 3f 3f f9
 = MD5("ibank2.exe")  — ровно хеш из условия задания
@@ -215,7 +215,7 @@ CyberChef: `From Hex` (hex из HxD) → **RC4**, Passphrase `GoodBank_RC4_Key`,
 
 Значит ключ RC4 — просто **`"ibank2.exe"`** (10 байт). CyberChef: `From Hex` → `RC4`, Passphrase `ibank2.exe`:
 
-```
+```text
 вход (37 байт): 4A1614683BAFC506 17A353D2FF068810
                 809E21BB1ED6C1CC A8EA974070EB1334 C3C459D5C0
 выход:          CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}

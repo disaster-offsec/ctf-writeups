@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | csrf |
-| **Сложность** | — |
+| **Сложность** | PRACTITIONER |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/csrf/bypassing-token-validation/lab-token-not-tied-to-user-session |
 
 Level: `PRACTITIONER`
 

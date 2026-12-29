@@ -35,7 +35,7 @@ unzip stega_izi.zip -d kvit && cd kvit
 ls -la
 ```
 
-```
+```text
 -rw-rw-r-- 1 z z 148541 bank_copy.png
 -rw-rw-r-- 1 z z 149116 clearing_copy.png
 ```
@@ -46,7 +46,7 @@ ls -la
 file *.png
 ```
 
-```
+```text
 bank_copy.png:     PNG image data, 1920 x 1440, 8-bit/color RGB, non-interlaced
 clearing_copy.png: PNG image data, 1920 x 1440, 8-bit/color RGB, non-interlaced
 ```
@@ -57,7 +57,7 @@ clearing_copy.png: PNG image data, 1920 x 1440, 8-bit/color RGB, non-interlaced
 md5sum *.png
 ```
 
-```
+```text
 33d876687d5e387cde27b44d95e3a1f1  bank_copy.png
 e540d0dbb0519a9c5ce5a85327f87aab  clearing_copy.png
 ```
@@ -72,7 +72,7 @@ e540d0dbb0519a9c5ce5a85327f87aab  clearing_copy.png
 strings -n 6 bank_copy.png
 ```
 
-```
+```text
 zPl|bbJjVV
 JJIKJI
 *ONMKNM{
@@ -89,7 +89,7 @@ hMR673
 tail -c 24 bank_copy.png | od -A d -t x1z
 ```
 
-```
+```text
 0000000 30 0a ff 3f 7d 60 40 18 80 34 fd e5 00 00 00 00  >0..?}`@..4......<
 0000016 49 45 4e 44 ae 42 60 82                          >IEND.B`.<
 0000024
@@ -99,7 +99,7 @@ tail -c 24 bank_copy.png | od -A d -t x1z
 
 Проверяю арифметикой, сходится ли размер файла с его чанками. PNG-сигнатура 8 байт, IHDR-чанк целиком 25 байт, каждый IDAT — 12 байт служебных плюс данные, IEND — 12 байт. У bank_copy длины данных IDAT: 65536 + 65536 + 17388.
 
-```
+```text
 8 + 25 + (12+65536) + (12+65536) + (12+17388) + 12 = 148541
 ```
 
@@ -121,7 +121,7 @@ exiftool в системе тоже не оказалось, но после п�
 compare -metric AE bank_copy.png clearing_copy.png diff.png
 ```
 
-```
+```text
 35426
 ```
 
@@ -137,7 +137,7 @@ compare -metric AE bank_copy.png clearing_copy.png diff.png
 
 ### 6. Флаг
 
-```
+```text
 CTF365{tw0_c0p13s_0n3_s3cr3t}
 ```
 

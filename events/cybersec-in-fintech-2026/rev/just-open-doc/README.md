@@ -33,7 +33,7 @@
 unzip -l just_open_doc.zip
 ```
 
-```
+```text
   Length      Date    Time    Name
 ---------  ---------- -----   ----
    437247  2026-11-03 03:15   Отчёт TrustUs за квартал 4.zip
@@ -56,7 +56,7 @@ unzip -P top_secret_and_not_infected -o "stage0/Отчёт TrustUs за квар
 unzip -l "stage1/Отчёт TrustUs за квартал 4.docm" | grep -E "vbaProject|customXml"
 ```
 
-```
+```text
  15360  2026-11-03 02:57   word/vbaProject.bin
    277  2026-11-03 02:57   word/_rels/vbaProject.bin.rels
 477084  2026-11-03 02:57   customXml/item1.xml
@@ -107,7 +107,7 @@ End Sub
 
 olevba в хвосте сам подсвечивает IOC:
 
-```
+```text
 |IOC       |TrustUs_SecurityService.exe |Executable file name |
 |Suspicious|WScript.Shell               |May run an executable|
 |AutoExec  |AutoOpen                    |Runs when the Word document is opened|
@@ -150,7 +150,7 @@ open("stage2.exe", "wb").write(exe)
 print(len(exe), exe[:2])
 ```
 
-```
+```text
 352768 b'MZ'
 ```
 
@@ -168,7 +168,7 @@ objdump -x stage2.exe | grep -A20 "KERNEL32"
 
 Точка входа - CRT-старт, через `__scrt_common_main` управление доходит до `WinMain 0x1400012F0` (в Ghidra цепочка видна в Symbol Tree). Дизассемблированный `WinMain` в переводе на WinAPI:
 
-```
+```asm
 0x140001319  mov edx, 0x104                  ; размер буфера
 0x140001325  call GetSystemDirectoryA        ; C:\Windows\System32
 0x140001338  call 0x1400011d0                ; дописывает "\svchost.exe" посимвольно
@@ -188,7 +188,7 @@ objdump -x stage2.exe | grep -A20 "KERNEL32"
 
 Самое интересное - внутри шеллкода: в Ghidra переходим по адресу `0x140019990` (адрес взят из `lea r8` выше). Первые инструкции - декодер:
 
-```
+```asm
 0x140019990  sub      rsp, 0x28
 0x140019994  lea      rsi, [rip + 0x4b]      ; данные за кодом: 0x1400199e6
 0x14001999b  mov      rcx, 0x13a             ; длина блока 314 байт
@@ -206,7 +206,7 @@ off = pe.get_offset_from_rva(0x199E6)
 print(bytes(c ^ 0x5C for c in exe[off:off + 0x13A]).decode("cp1251"))
 ```
 
-```
+```text
 === APT-TrustUs Operation Note ===
 Congratulations on unpacking this process!
 Unfortunately for DFIR, this hollowing is merely a distraction.
@@ -229,7 +229,7 @@ Look closely at what happens when the parent process is about to say goodbye...
 
 Рядом с найденным qword лежит таблица указателей, а сам указатель ведёт на "thunk" в самом начале `.text`:
 
-```
+```asm
 0x140001000  lea      rcx, [rip + 0x10419]   ; rcx = 0x140011420 (скрытый лоадер)
 0x140001007  jmp      0x140001ca0            ; хелпер CRT
 
@@ -246,7 +246,7 @@ Look closely at what happens when the parent process is about to say goodbye...
 
 Голова лоадера - анти-отладка через PEB:
 
-```
+```asm
 0x14001144a  mov      rax, qword ptr gs:[0x60]     ; PEB
 0x140011458  cmp      byte ptr [rax + 2], 0        ; BeingDebugged
 0x14001145e  mov      eax, dword ptr [rax + 0xbc]  ; NtGlobalFlag
@@ -261,7 +261,7 @@ Look closely at what happens when the parent process is about to say goodbye...
 
 Внутри лоадера видно сборку структуры из четырёх характерных imm32:
 
-```
+```asm
 0x1400114e7  mov      dword ptr [rsp + 0x38], 0x61707865   ; 'expa'
 0x1400114ef  mov      dword ptr [rsp + 0x3c], 0x3320646e   ; 'nd 3'
 0x1400114f7  mov      dword ptr [rsp + 0x40], 0x79622d32   ; '2-by'
@@ -276,7 +276,7 @@ Look closely at what happens when the parent process is about to say goodbye...
 
 Рядом - загрузка остальных частей состояния:
 
-```
+```asm
 0x1400114c5  movsd    xmm2, qword ptr [rip + 0x8673]   -> .rdata:0x140019B40  (nonce, 8 байт)
 0x1400114cd  movups   xmm3, xmmword ptr [rip + 0x865c] -> .rdata:0x140019B30  (ключ, слова 4-7)
 0x1400114d4  movups   xmm4, xmmword ptr [rip + 0x8645] -> .rdata:0x140019B20  (ключ, слова 0-3)
@@ -323,7 +323,7 @@ open("payload.dll", "wb").write(dll)
 print(dll[:2], len(dll))
 ```
 
-```
+```text
 b'MZ' 228864
 ```
 
@@ -333,7 +333,7 @@ b'MZ' 228864
 
 `strings payload.dll` почти ничего не даёт. Смотрим декодер строк, который часто вызывается из кода (например, из функции по адресу `0x180008290`):
 
-```
+```asm
 0x1800082bb  movzx    r8d, byte ptr [rcx]
 0x1800082bf  xor      r8b, 0xa7
 0x1800082d3  movzx    eax, byte ptr [rcx + 1]
@@ -346,7 +346,7 @@ b'MZ' 228864
 
 Ручной пример: функция `0x180003a70` собирает на стеке два буфера и зовёт декодер `0x180004190`. Копируем imm32 прямо из дизасма:
 
-```
+```asm
 0x180003aad  mov      dword ptr [rsp + 0x40], 0xe3f2fce5
 0x180003ab5  mov      dword ptr [rsp + 0x44], 0x87998f8b
 0x180003abd  mov      dword ptr [rsp + 0x48], 0xd7b9a79b
@@ -363,7 +363,7 @@ b = struct.pack('<IIIHB', 0xe3f2fce5, 0x87998f8b, 0xd7b9a79b, 0x21d8, 9)
 print(bytes(c ^ ((0xA7 + 7*i) & 0xFF) for i, c in enumerate(b)))
 ```
 
-```
+```text
 b'BRG_HEH_DAT###\x00'
 ```
 
@@ -383,7 +383,7 @@ b'BRG_HEH_DAT###\x00'
 
 Открываем `https://codeby.net/members/zerros.210797/` - обычный профиль участника с постами на "стене". В постах видны блоки с техногенным видом:
 
-```
+```text
 ###SSIKN_CCALIBB###37534b47d7f3d4fb7a3f91c208e45b1d9c402a7e63f18d05###SSIKN_CCALIBB###
 [SIKN_CALIB_V2]sbmqT7PgPiByQycuAWHVGSAJht8ERUhZGtaUlWG25a3buHgdvapsJ5dqvJoERU...[/SIKN_CALIB_V2]
 BRG_HEH_DAT###1a2cb749d7269b5a...b005e8###BRG_HEH_DAT
@@ -405,7 +405,7 @@ HRT=$(tr -d ' \n' < profile.html | grep -oP 'HRT_GB_STAGE##\K.*?(?=##HRT_GB_STAG
 echo ${#BRG} ${#HRT}
 ```
 
-```
+```text
 1204 96
 ```
 
@@ -423,7 +423,7 @@ open("dead_drop_c2_icon.png", "wb").write(png)
 print(png[:8], len(png))
 ```
 
-```
+```text
 b'\x89PNG\r\n\x1a\n' 602
 ```
 
@@ -439,7 +439,7 @@ ln = int.from_bytes(by[:4], "big")
 print(ln, bytes(by[4:4+ln]).decode())
 ```
 
-```
+```text
 19 89.108.116.126:8104
 ```
 
@@ -458,7 +458,7 @@ dec = AES.new(key, AES.MODE_CBC, iv).decrypt(bytes.fromhex(os.environ["HRT"]))
 print(dec[:-dec[-1]].decode())
 ```
 
-```
+```text
 CTF365{c2_ch@1n_1n_thE_t@sk_@re_1nterEst}
 ```
 
@@ -509,7 +509,7 @@ CTF365{c2_ch@1n_1n_thE_t@sk_@re_1nterEst}
 
 Вывод прогона PoC:
 
-```
+```console
 $ python3 solve.py --zip just_open_doc.zip
 [1/8] Отчёт TrustUs за квартал 4.docm: 455948 байт (пароль top_secret_and_not_infected)
 [2/8] ProtectedPayload: 476548 байт base64 -> RC4(TrustUs_Docm_Secret_Key_2026!) -> MZ, 352768 байт

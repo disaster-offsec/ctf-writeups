@@ -4,10 +4,10 @@
 |---|---|
 | **Платформа / Событие** | PortSwigger Web Security Academy |
 | **Категория** | path-traversal |
-| **Сложность** | — |
+| **Сложность** | APPRENTICE |
 | **Статус** | done |
 | **Дата решения** | 2026-11-15 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/file-path-traversal/lab-simple |
 
 ## Description
 

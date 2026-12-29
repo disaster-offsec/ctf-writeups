@@ -8,7 +8,7 @@
 | **Сложность** | PRACTITIONER |
 | **Статус** | done |
 | **Дата решения** | 09.12.2026 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/sql-injection/blind/lab-sql-injection-visible-error-based |
 
 ## TL;DR
 

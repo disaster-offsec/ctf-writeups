@@ -8,7 +8,7 @@
 | **Сложность** | PRACTITIONER |
 | **Статус** | done |
 | **Дата решения** | 11.12.2026 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | https://portswigger.net/web-security/sql-injection/lab-sql-injection-with-filter-bypass-via-xml-encoding |
 
 ## TL;DR
 
