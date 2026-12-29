@@ -1,12 +1,11 @@
 # AvitoCTF 2026
 
-Райтапы задач: TL;DR → Steps → Why it works → Defense. Индекс ниже ведётся скриптом `tools/generate_index.py` — между маркерами руками не править.
+Райтапы задач: TL;DR → Steps → Why it works → Defense. Индекс ниже ведётся скриптом `tools/index.py` — между маркерами руками не править.
 
 <!-- INDEX:START -->
-Solved: 2/2
+done: 2/2
 
-| Task                                  | Status | Last commit |
-|---------------------------------------|--------|-------------|
-| [Сопромёд: метро](sopromyod-metro/)   | done   | 2026-11-29  |
-| [Сопромёд: ответы](sopromyod-otvety/) | done   | 2026-11-29  |
+| Раздел | done | draft |
+|---|---|---|
+| [web/](web/) | 2/2 | — |
 <!-- INDEX:END -->

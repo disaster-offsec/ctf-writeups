@@ -23,9 +23,7 @@ Answer: `File Transfer Protocol`
 ## Which port does the FTP service listen on usually?
 
 Answer: `21`
-## 
 
-Answer: ``
 ## FTP sends data in the clear, without any encryption. What acronym is used for a later protocol designed to provide similar functionality to FTP but securely, as an extension of the SSH protocol?
 
 Answer: `SFTP`

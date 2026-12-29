@@ -58,12 +58,11 @@
 ---
 
 <!-- INDEX:START -->
-## Labs
+done: 3/3
 
-| Lab                                                                              | Status | Last commit |
-|----------------------------------------------------------------------------------|--------|-------------|
-| [Lab: Basic SSRF against the local server](01-ssrf-basic/)                       | done   | 2026-11-22  |
-| [Lab: Basic SSRF against another back-end system](02-ssrf-basic-backend-system/) | done   | 2026-11-22  |
-| [Lab: SSRF with blacklist-based input filter](03-ssrf-blacklist/)                | done   | 2026-11-22  |
-
+| Задача | Статус |
+|---|---|
+| [Lab: Basic SSRF against the local server](01-local-server/) | done |
+| [Lab: Basic SSRF against another back-end system](02-backend-system/) | done |
+| [Lab: SSRF with blacklist-based input filter](03-blacklist-filter/) | done |
 <!-- INDEX:END -->

@@ -300,25 +300,24 @@ SELECT f();</code></pre></td>
 ---
 
 <!-- INDEX:START -->
-## Labs
+done: 16/16
 
-| Lab                                                                                                                | Status | Last commit |
-|--------------------------------------------------------------------------------------------------------------------|--------|-------------|
-| [SQL injection vulnerability in WHERE clause allowing retrieval of hidden data WRITEUP](01-sqli-in-where/)         | done   | 2026-11-22  |
-| [Lab: SQL injection vulnerability allowing login bypass](02-sqli-login-bypass/)                                    | done   | 2026-11-22  |
-| [Lab: SQL injection attack, querying the database type and version on Oracle](03-sqli-querying-info/)              | done   | 2026-11-22  |
-| [Lab: SQL injection attack, querying the database type and version on MySQL and Microsoft](04-sqli-querying-info/) | done   | 2026-11-22  |
-| [Lab: SQL injection attack, listing the database contents on non-Oracle databases](05-sqli-listing/)               | done   | 2026-11-22  |
-| [Lab: SQL injection attack, listing the database contents on Oracle](06-sqli-listing/)                             | done   | 2026-11-22  |
-| [Lab: SQL injection UNION attack, determining the number of columns returned by the query](07-union-attack/)       | done   | 2026-11-22  |
-| [Lab: SQL injection UNION attack, retrieving data from other tables](08-union-attack/)                             | done   | 2026-11-22  |
-| [Lab: SQL injection UNION attack, retrieving multiple values in a single column](09-union-attack/)                 | done   | 2026-11-22  |
-| [Lab: Blind SQL injection with conditional responses](10-blind-sqli/)                                              | done   | 2026-11-22  |
-| [Lab: Blind SQL injection with conditional errors](11-blind-sqli/)                                                 | done   | 2026-11-22  |
-| [Lab: Blind SQL injection with time delays](12-blind-sqli/)                                                        | done   | 2026-11-22  |
-| [Lab: SQL injection UNION attack, finding a column containing text](13-union-sqli/)                                | done   | 2026-12-09  |
-| [Lab: Visible error-based SQL injection](14-error-based-sqli/)                                                     | done   | 2026-12-09  |
-| [Lab: Blind SQL injection with time delays and information retrieval](15-blind-time-delays/)                       | done   | 2026-12-11  |
-| [Lab: SQL injection with filter bypass via XML encoding](16-sqli-bypass-XML/)                                      | done   | 2026-12-11  |
-
+| Задача | Статус |
+|---|---|
+| [SQL injection vulnerability in WHERE clause allowing retrieval of hidden data WRITEUP](01-where-hidden-data/) | done |
+| [Lab: SQL injection vulnerability allowing login bypass](02-login-bypass/) | done |
+| [Lab: SQL injection attack, querying the database type and version on Oracle](03-db-version-oracle/) | done |
+| [Lab: SQL injection attack, querying the database type and version on MySQL and Microsoft](04-db-version-mysql-mssql/) | done |
+| [Lab: SQL injection attack, listing the database contents on non-Oracle databases](05-listing-non-oracle/) | done |
+| [Lab: SQL injection attack, listing the database contents on Oracle](06-listing-oracle/) | done |
+| [Lab: SQL injection UNION attack, determining the number of columns returned by the query](07-union-column-count/) | done |
+| [Lab: SQL injection UNION attack, retrieving data from other tables](08-union-other-tables/) | done |
+| [Lab: SQL injection UNION attack, retrieving multiple values in a single column](09-union-single-column/) | done |
+| [Lab: Blind SQL injection with conditional responses](10-blind-conditional-responses/) | done |
+| [Lab: Blind SQL injection with conditional errors](11-blind-conditional-errors/) | done |
+| [Lab: Blind SQL injection with time delays](12-blind-time-delays/) | done |
+| [Lab: SQL injection UNION attack, finding a column containing text](13-union-find-text/) | done |
+| [Lab: Visible error-based SQL injection](14-visible-error-based/) | done |
+| [Lab: Blind SQL injection with time delays and information retrieval](15-time-delays-info-retrieval/) | done |
+| [Lab: SQL injection with filter bypass via XML encoding](16-xml-encoding-bypass/) | done |
 <!-- INDEX:END -->

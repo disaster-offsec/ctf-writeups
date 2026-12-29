@@ -60,15 +60,14 @@ email=wiener@normal-user.com
 ---
 
 <!-- INDEX:START -->
-## Labs
+done: 6/6
 
-| Lab                                                                                              | Status | Last commit |
-|--------------------------------------------------------------------------------------------------|--------|-------------|
-| [Lab: CSRF vulnerability with no defenses](01-csrf-basic/)                                       | done   | 2026-11-22  |
-| [Lab: CSRF where token validation depends on request method](02-csrf-token-validation/)          | done   | 2026-11-22  |
-| [Lab: CSRF where token validation depends on token being present](03-csrf-token-validation/)     | done   | 2026-11-22  |
-| [Lab: CSRF where token is not tied to user session](04-csrf-user-session/)                       | done   | 2026-11-22  |
-| [Lab: CSRF where token is tied to non-session cookie](05-csrf-token-tied-to-non-session-cookie/) | done   | 2026-11-22  |
-| [Lab: CSRF where token is duplicated in cookie](06-csrf-token-duplicated/)                       | done   | 2026-11-22  |
-
+| Задача | Статус |
+|---|---|
+| [Lab: CSRF vulnerability with no defenses](01-no-defenses/) | done |
+| [Lab: CSRF where token validation depends on request method](02-validation-method/) | done |
+| [Lab: CSRF where token validation depends on token being present](03-validation-presence/) | done |
+| [Lab: CSRF where token is not tied to user session](04-not-tied-to-session/) | done |
+| [Lab: CSRF where token is tied to non-session cookie](05-tied-to-non-session-cookie/) | done |
+| [Lab: CSRF where token is duplicated in cookie](06-duplicated-in-cookie/) | done |
 <!-- INDEX:END -->
