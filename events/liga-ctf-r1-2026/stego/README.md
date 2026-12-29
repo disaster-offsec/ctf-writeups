@@ -1,10 +1,9 @@
 # stego
 
 <!-- INDEX:START -->
-done: 0/1 · draft: 1
+done: 1/1
 
 | Задача | Статус |
 |---|---|
-| [Receipt](receipt/) | solved |
-| [Uralmash](uralmash/) | draft |
+| [Receipt](receipt/) | done |
 <!-- INDEX:END -->
