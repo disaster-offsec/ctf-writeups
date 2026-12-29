@@ -1,17 +1,17 @@
 # PortSwigger Web Security Academy
 
-Конспекты классов: теория, типовые атаки и защита. Лабы — отдельные папки с райтапами (TL;DR → Steps → Why it works → Defense). Индекс ниже ведётся скриптом `tools/generate_index.py` — между маркерами руками не править.
+Конспекты классов: теория, типовые атаки и защита. Лабы — отдельные папки с райтапами (TL;DR → Steps → Why it works → Defense). Индекс ниже ведётся скриптом `tools/index.py` — между маркерами руками не править.
 
 <!-- INDEX:START -->
-Solved: 35/35
+done: 35/35
 
-| Class                             | Done  | Draft | Last commit |
-|-----------------------------------|-------|-------|-------------|
-| [access-control](access-control/) | 3/3   | —     | 2026-11-22  |
-| [csrf](csrf/)                     | 6/6   | —     | 2026-11-22  |
-| [path-traversal](path-traversal/) | 1/1   | —     | 2026-11-22  |
-| [sqli](sqli/)                     | 16/16 | —     | 2026-12-11  |
-| [ssrf](ssrf/)                     | 3/3   | —     | 2026-11-22  |
-| [xss](xss/)                       | 5/5   | —     | 2026-11-22  |
-| [xxe](xxe/)                       | 1/1   | —     | 2026-11-22  |
+| Раздел | done | draft |
+|---|---|---|
+| [access-control/](access-control/) | 3/3 | — |
+| [csrf/](csrf/) | 6/6 | — |
+| [path-traversal/](path-traversal/) | 1/1 | — |
+| [sqli/](sqli/) | 16/16 | — |
+| [ssrf/](ssrf/) | 3/3 | — |
+| [xss/](xss/) | 5/5 | — |
+| [xxe/](xxe/) | 1/1 | — |
 <!-- INDEX:END -->

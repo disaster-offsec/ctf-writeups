@@ -32,12 +32,12 @@ ctf-writeups/
 
 ```
 ./tools/new_writeup.sh portswigger/csrf 06-csrf-referrer-validation "CSRF where Referer validation is bypassed"
-python3 tools/generate_index.py   # обновить индексные таблицы
+python3 tools/index.py   # обновить индексные таблицы
 python3 tools/check_titles.py     # безликие заголовки (lab1, task2) и код-блоки
 python3 tools/check_writeups.py   # соответствие шаблону: шапка, секции, ссылки
 ```
 
-`generate_index.py` помимо таблиц: создаёт заготовки README для классов
+`index.py` помимо таблиц: создаёт заготовки README для классов
 portswigger, где конспекта ещё нет, и чинит ссылки во всех README —
 GitHub `blob`/`tree`-URL и корневые пути переводит в относительные
 (как папки лежат на диске). Ссылки на чужие репозитории и внешние сайты
@@ -53,35 +53,25 @@ GitHub `blob`/`tree`-URL и корневые пути переводит в от
 ---
 
 <!-- INDEX:START -->
-## PortSwigger Academy
+## События
+done: 36/48 · draft: 12
 
-Solved: 35/35
+| Раздел | done | draft |
+|---|---|---|
+| [avitoctf-2026/](avitoctf-2026/) | 2/2 | — |
+| [cybersec-in-fintech-2026/](cybersec-in-fintech-2026/) | 12/12 | — |
+| [kubok-ctf-2026/](kubok-ctf-2026/) | 4/4 | — |
+| [liga-ctf-r1-2026/](liga-ctf-r1-2026/) | 2/14 | 12 |
+| [solarctf-2026/](solarctf-2026/) | 16/16 | — |
 
-| Folder                      | Done  | Draft | Last commit |
-|-----------------------------|-------|-------|-------------|
-| [portswigger](portswigger/) | 35/35 | —     | 2026-12-11  |
+## Платформы
+done: 77/77
 
-## CTF events
-
-Solved: 40/74 · drafts: 28 · no writeup: 6
-
-| Folder                                                | Done  | Draft | Last commit |
-|-------------------------------------------------------|-------|-------|-------------|
-| [avitoctf-2026](avitoctf-2026/)                       | 2/2   | —     | 2026-12-01  |
-| [cybersec-in-fintech-2026](cybersec-in-fintech-2026/) | 11/23 | 12    | 2026-12-16  |
-| [flare-on-2014](flare-on-2014/)                       | 1/7   | —     | 2026-12-01  |
-| [kubok-ctf-2026](kubok-ctf-2026/)                     | 5/9   | 4     | 2026-12-01  |
-| [liga-ctf-r1-2026](liga-ctf-r1-2026/)                 | 5/17  | 12    | 2026-11-22  |
-| [solarctf-2026](solarctf-2026/)                       | 16/16 | —     | 2026-12-01  |
-
-## Platforms & trainings
-
-Solved: 42/42
-
-| Folder                                      | Done  | Draft | Last commit |
-|---------------------------------------------|-------|-------|-------------|
-| [cyberdefenders](cyberdefenders/)           | 4/4   | —     | 2026-12-01  |
-| [hackthebox](hackthebox/)                   | 6/6   | —     | 2026-12-01  |
-| [picoctf-trainings](picoctf-trainings/)     | 22/22 | —     | 2026-11-22  |
-| [standoff-bootcamp-7](standoff-bootcamp-7/) | 10/10 | —     | 2026-12-01  |
+| Раздел | done | draft |
+|---|---|---|
+| [cyberdefenders/](cyberdefenders/) | 4/4 | — |
+| [hackthebox/](hackthebox/) | 6/6 | — |
+| [picoctf-trainings/](picoctf-trainings/) | 22/22 | — |
+| [portswigger/](portswigger/) | 35/35 | — |
+| [standoff/](standoff/) | 10/10 | — |
 <!-- INDEX:END -->

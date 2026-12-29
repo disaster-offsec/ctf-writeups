@@ -3,10 +3,9 @@
 Конспект класса из PortSwigger Web Security Academy: теория, типовые атаки и защита. Лабы — отдельные папки с райтапами (TL;DR → Steps → Why it works → Defense).
 
 <!-- INDEX:START -->
-## Labs
+done: 1/1
 
-| Lab                                                         | Status | Last commit |
-|-------------------------------------------------------------|--------|-------------|
-| [Lab: File path traversal, simple case](01-path-traversal/) | done   | 2026-11-22  |
-
+| Задача | Статус |
+|---|---|
+| [Lab: File path traversal, simple case](01-simple-case/) | done |
 <!-- INDEX:END -->

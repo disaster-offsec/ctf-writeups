@@ -420,7 +420,6 @@ $ curl -s "http://89.108.127.99:8094/js/filemanager/connectors/php/filemanager.p
 > header('Cache-Control: no-store');
 > echo json_encode(ProjectConfiguration::publicSnapshot(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 > ```
-> 
 Отсюда и вывод: `__DIR__` = `public/api`,\
 значит config лежит на уровень выше docroot. Читаем оба файла:
  

@@ -13,6 +13,8 @@
 
 ## Задание
 
+This website puts a two-factor prompt between you and the flag. Register an account, then take a close look at the requests your browser is actually sending.
+
 ## Решение
 
 Регистрируемся, затем видим форму ввода 2FA токена.

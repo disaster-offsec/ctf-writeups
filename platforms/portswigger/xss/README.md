@@ -42,14 +42,13 @@ XSS — уязвимость, позволяющая внедрить вредо
 ---
 
 <!-- INDEX:START -->
-## Labs
+done: 5/5
 
-| Lab                                                                                        | Status | Last commit |
-|--------------------------------------------------------------------------------------------|--------|-------------|
-| [Lab: Reflected XSS into HTML context with nothing encoded](01-reflected-xss/)             | done   | 2026-11-22  |
-| [Lab: Stored XSS into HTML context with nothing encoded](02-stored-xss/)                   | done   | 2026-11-22  |
-| [Lab: DOM XSS in document.write sink using source location.search](03-dom-xss/)            | done   | 2026-11-22  |
-| [Lab: DOM XSS in innerHTML sink using source location.search](04-dom-xss/)                 | done   | 2026-11-22  |
-| [Reflected XSS into HTML context with most tags and attributes blocked](05-reflected-xss/) | done   | 2026-11-22  |
-
+| Задача | Статус |
+|---|---|
+| [Lab: Reflected XSS into HTML context with nothing encoded](01-reflected-no-encoding/) | done |
+| [Lab: Stored XSS into HTML context with nothing encoded](02-stored-no-encoding/) | done |
+| [Lab: DOM XSS in document.write sink using source location.search](03-dom-document-write/) | done |
+| [Lab: DOM XSS in innerHTML sink using source location.search](04-dom-innerhtml/) | done |
+| [Reflected XSS into HTML context with most tags and attributes blocked](05-reflected-tags-blocked/) | done |
 <!-- INDEX:END -->

@@ -42,10 +42,9 @@
 ---
 
 <!-- INDEX:START -->
-## Labs
+done: 1/1
 
-| Lab                                                                                     | Status | Last commit |
-|-----------------------------------------------------------------------------------------|--------|-------------|
-| [Lab: Exploiting XXE using external entities to retrieve files](01-xxe-retrieve-files/) | done   | 2026-11-22  |
-
+| Задача | Статус |
+|---|---|
+| [Lab: Exploiting XXE using external entities to retrieve files](01-retrieve-files/) | done |
 <!-- INDEX:END -->
