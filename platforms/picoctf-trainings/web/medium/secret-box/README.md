@@ -7,7 +7,7 @@
 | **Сложность** | Medium 200 pts |
 | **Статус** | done |
 | **Дата решения** | 20 июля 2026 |
-| **Ссылка на таск** | https://play.picoctf.org/practice/challenge/747 |
+| **Ссылка на таск** | [task](https://learn.cylabacademy.org/library?page=1&difficulty=2&category=1&search=Secret+Box) |
 
 # Задание
 

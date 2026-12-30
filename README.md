@@ -37,12 +37,12 @@ done: 39/39
 | [solarctf-2026/](events/solarctf-2026/) | 16/16 | — |
 
 ## Платформы
-done: 77/77
+done: 74/74
 
 | Раздел | done | draft |
 |---|---|---|
 | [cyberdefenders/](platforms/cyberdefenders/) | 4/4 | — |
-| [hackthebox/](platforms/hackthebox/) | 6/6 | — |
+| [hackthebox/](platforms/hackthebox/) | 3/3 | — |
 | [picoctf-trainings/](platforms/picoctf-trainings/) | 22/22 | — |
 | [portswigger/](platforms/portswigger/) | 35/35 | — |
 | [standoff/](platforms/standoff/) | 10/10 | — |

@@ -11,10 +11,10 @@ done: 19/19
 | [Crack the Gate 1](crack-the-gate/) | done |
 | [dont-use-client-side](dont-use-client-side/) | done |
 | [GET aHEAD](get-ahead/) | done |
-| [head-dump](heap-dump/) | done |
+| [head-dump](head-dump/) | done |
 | [Includes](includes/) | done |
+| [Insp3ct0r](insp3ct0r/) | done |
 | [Inspect HTML](inspect-html/) | done |
-| [Inspect Me](inspect-me/) | done |
 | [IntroToBurp](introtoburp/) | done |
 | [Local Authority](local-authority/) | done |
 | [logon](logon/) | done |

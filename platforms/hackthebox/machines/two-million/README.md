@@ -7,7 +7,7 @@
 | **Сложность** | Easy |
 | **Статус** | done |
 | **Дата решения** | 20.11.2026 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | [TwoMillion](https://app.hackthebox.com/machines/TwoMillion) |
 
 ## TL;DR
 
