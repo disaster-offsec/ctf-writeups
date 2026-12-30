@@ -5,7 +5,7 @@ theory notes. Every writeup contains **what I did**, **why it worked** and
 **how to defend against it**.
 
 > Автор: **disa**\
-> Команда: SecondLayer\
+> Команда: SecondLayer
 
 ---
 
