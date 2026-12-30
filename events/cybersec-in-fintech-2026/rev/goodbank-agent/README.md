@@ -7,7 +7,7 @@
 | **Сложность** | medium |
 | **Статус** | done |
 | **Дата решения** | 2026-12-16 |
-| **Ссылка на таск** | — (задание «Агент мониторинга GoodBank», файл `GoodBank_Monitor.zip`, пароль `top_secret_and_not_infected`) |
+| **Ссылка на таск** | NOURL файл `GoodBank_Monitor.zip`, пароль `top_secret_and_not_infected`) |
 
 ## TL;DR
 

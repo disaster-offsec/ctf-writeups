@@ -7,7 +7,7 @@
 | **Сложность** | Medium 100 pts |
 | **Статус** | done |
 | **Дата решения** | 20 июля 2026 |
-| **Ссылка на таск** | https://play.picoctf.org/practice/challenge/750 |
+| **Ссылка на таск** | [task](https://learn.cylabacademy.org/library?page=1&difficulty=2&category=1&search=Hashgate) |
 
 # Задание
 

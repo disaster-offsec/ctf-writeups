@@ -7,7 +7,7 @@
 | **Сложность** | Easy |
 | **Статус** | done |
 | **Дата решения** | 2026-11-18 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | [Cohort](https://app.hackthebox.com/machines/Cohort) |
 
 Level: `Easy`
 OS: `Linux`

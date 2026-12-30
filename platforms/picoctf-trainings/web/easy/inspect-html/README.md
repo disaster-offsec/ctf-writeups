@@ -7,7 +7,7 @@
 | **Сложность** | Easy 100 pts |
 | **Статус** | done |
 | **Дата решения** | 19 июля 2026 |
-| **Ссылка на таск** | https://play.picoctf.org/practice/challenge/275 |
+| **Ссылка на таск** | [task](https://learn.cylabacademy.org/library?page=1&difficulty=1&category=1&search=Inspect+HTML) |
 
 # Inspect HTML
 

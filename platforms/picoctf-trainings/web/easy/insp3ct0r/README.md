@@ -7,9 +7,9 @@
 | **Сложность** | Easy 50 pts |
 | **Статус** | done |
 | **Дата решения** | 19 июля 2026 |
-| **Ссылка на таск** | — |
+| **Ссылка на таск** | [task](https://learn.cylabacademy.org/library?page=1&difficulty=1&category=1&search=Insp3ct0r) |
 
-# Inspect Me
+# Insp3ct0r
 
 ## Задание
 
