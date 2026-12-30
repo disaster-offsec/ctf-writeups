@@ -4,9 +4,8 @@ Public practice log in offensive security: walkthroughs of labs and machines wit
 theory notes. Every writeup contains **what I did**, **why it worked** and
 **how to defend against it**.
 
-> Автор: **nedo-offsec** · МАИ · offensive security (pentest / red team / RE)
-> Команда: SecondLayer
-> GitHub: [disaster-offsec](https://github.com/disaster-offsec)
+> Автор: **disa**\
+> Команда: SecondLayer\
 
 ---
 
@@ -51,7 +50,10 @@ done: 74/74
 
 ## Порядок
 
-- Райтап = папка с `README.md`: **TL;DR → Steps → Why it works → Defense**.
+- Райтап = папка с `README.md`:
+  - **TL;DR : Steps : Why it works : Defense**.
+  - `figs.png`
+  - `exploit.go/.py`
 - Коммиты: `[<класс>|<платформа>] суть`; служебные: `docs:`, `chore:`, `fix:`.
 
 ## Новый райтап
