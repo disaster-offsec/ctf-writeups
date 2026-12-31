@@ -1,4 +1,4 @@
 tools/__pycache__/
 *.patch
 .venv
-
+.obsidian
